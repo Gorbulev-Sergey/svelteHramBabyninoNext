@@ -12,7 +12,7 @@
 
 	let routesLeft = [
 		{
-			url: '/',
+			url: '/posts',
 			title: 'Публикации'
 		},
 		{

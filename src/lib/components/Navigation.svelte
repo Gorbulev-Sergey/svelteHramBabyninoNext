@@ -62,7 +62,7 @@
 				<button
 					class="btn text-dark border-0"
 					style="background-color: {color}; font-size:.9em"
-					onclick={() => goto('/')}
+					onclick={() => goto(routesLeft[0].url)}
 				>
 					{@html title}
 				</button>
@@ -157,14 +157,14 @@
 					<button
 						class="btn text-dark border-0 text-start me-3 rounded-3"
 						style="background-color: {color}"
-						onclick={() => goto('/')}
+						onclick={() => goto(routesLeft[0].url)}
 					>
 						<div class="text-nowrap">{@html title}</div>
 					</button>
 					<div>
 						{#each routesLeft as item}
 							<a
-								class="btn btn-sm rounded-3 text-uppercase bg-body border-0 me-1 {decodeURI(
+								class="btn btn-sm rounded-3 text-uppercase bg-body border-0 {decodeURI(
 									page.url.pathname
 								).indexOf(item.url) >= 0
 									? 'fw-bold'
@@ -179,7 +179,9 @@
 				<IsAuth>
 					<div>
 						{#each routesRight as item}
-							<a class="btn btn-sm rounded-3 border-0 me-1" href={item.url}>{item.title}</a>
+							<a class="btn btn-sm rounded-3 border-0 me-1 text-uppercase" href={item.url}>
+								{item.title}
+							</a>
 						{/each}
 					</div>
 				</IsAuth>

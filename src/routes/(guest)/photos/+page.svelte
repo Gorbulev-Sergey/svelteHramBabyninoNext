@@ -83,7 +83,7 @@
 		</div>
 		{#if SETTINGS.albums.pages < getPagesCount}
 			<div class="d-flex justify-content-center w-100 mt-3">
-				<button class="btn rounded-3 px-3" onclick={() => SETTINGS.albums.pages++}>
+				<button class="btn rounded-3 px-5" onclick={() => SETTINGS.albums.pages++}>
 					Загрузить ещё...
 				</button>
 			</div>
