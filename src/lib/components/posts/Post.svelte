@@ -25,11 +25,7 @@
 	}: Props = $props();
 
 	let postColors = $derived(
-		post.inverted
-			? 'bg-inverse fg-white p-2'
-			: post.background
-				? `bg-${post.background} bg-20 p-2`
-				: 'bg-body'
+		post.inverted ? 'bg-4 p-2' : post.background ? `bg-${post.background} bg-20 p-2` : 'bg-body'
 	);
 
 	let isTagMenuShow = $state(false);
