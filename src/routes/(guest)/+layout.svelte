@@ -1,0 +1,69 @@
+<script lang="ts">
+	import { browser } from '$app/environment';
+	import Footer from '#lib/components/Footer.svelte';
+	import Navigation from '#lib/components/Navigation.svelte';
+	import { type ITag } from '#lib/models/Tag';
+	import { db } from '#lib/settings/firebase';
+	import { SETTINGS } from '#lib/settings/settings.svelte';
+	import { onValue, ref } from 'firebase/database';
+	import { onMount } from 'svelte';
+
+	let { children } = $props();
+
+	let routesLeft = [
+		{
+			url: '/',
+			title: 'Публикации'
+		},
+		{
+			url: '/schedule',
+			title: 'Расписание'
+		},
+		// {
+		// 	url: '/posts/св. писание',
+		// 	title: 'Святое Писание'
+		// },
+		{
+			url: '/posts/о нашем храме',
+			title: 'О храме'
+		},
+
+		{
+			url: '/posts/видео',
+			title: 'Видео'
+		},
+		{
+			url: '/photos',
+			title: 'Фотографии'
+		},
+		{
+			url: '/contacts',
+			title: 'Контакты'
+		}
+	];
+	let routesRight = [
+		{
+			url: '/admin/posts',
+			title: 'Панель управления'
+		}
+	];
+
+	onMount(async () => {
+		onValue(ref(db, '/tags'), (s) =>
+			(s.val() as ITag[]).forEach((t) => (SETTINGS.posts.showedPosts[t.name] = SETTINGS.posts.step))
+		);
+	});
+</script>
+
+{#if browser}
+	<Navigation
+		title="<div class='text-uppercase'><b>Храм</b> <b class='fg-danger'>Вознесения Господня</b></div>"
+		{routesLeft}
+		{routesRight}
+	/>
+	<div class="lg:container mt-0 py-1 overflow-hidden" style="min-height:90vh; margin-bottom:2em">
+		{@render children?.()}
+	</div>
+
+	<Footer />
+{/if}
