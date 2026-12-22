@@ -56,7 +56,7 @@
 		<!--Для закреплённых-->
 		<div
 			class="row row-cols-1 md:row-cols-2 lg:row-cols-{SETTINGS.posts.columns -
-				1} gx-3 gy-5 flex-row-reverse justify-content-center"
+				0} gx-4 gy-5 flex-row-reverse justify-content-center"
 		>
 			{#each pinnedPosts.filter((p) => !p[1].isHorisontal) as [uid, post], i}
 				<Post {uid} {post} />
@@ -67,7 +67,7 @@
 	<!--Для не закреплённых-->
 	<div
 		class="row row-cols-1 md:row-cols-2 lg:row-cols-{SETTINGS.posts
-			.columns} gx-3 gy-5 justify-content-center"
+			.columns} gx-4 gy-5 justify-content-center"
 	>
 		{#each notPinnedPostsForShow as [uid, post], i}
 			<Post {uid} {post} />

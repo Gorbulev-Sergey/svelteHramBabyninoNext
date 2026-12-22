@@ -37,31 +37,31 @@
 
 <Container>
 	<PageTitle {title} {description} {keywords} _class="mb-4">
-		<div
-			class="d-flex flex-wrap flex-sm-nowrap align-items-center justify-content-end lg:gap-3 gap-2"
-		>
+		<div class="d-flex align-items-center justify-content-end gap-2">
 			<!-- Строка поиска -->
-			<div class="input-group input-group-sm border-0 rounded-3 flex-nowrap">
+			<div class="d-flex border-0 rounded-3 flex-nowrap">
 				<div class="p-2 rounded-start bg-white text-dark text-opacity-50">
 					<i class="fa-solid fa-magnifying-glass"></i>
 				</div>
 				<input
-					class="form-control bg-white text-dark border-0"
+					class="form-control form-control-sm rounded-3 bg-white text-dark border-0"
 					bind:value={SETTINGS.albums.filters.search}
 					placeholder="Поиск фотоальбомов"
 				/>
-				<button
-					title="Очистить"
-					class="btn bg-white border-0"
-					onclick={() => (SETTINGS.albums.filters.search = '')}
-				>
-					<i class="fa-solid fa-xmark"></i>
-				</button>
+				{#if SETTINGS.albums.filters.search}
+					<button
+						title="Очистить"
+						class="btn btn-sm bg-white border-0"
+						onclick={() => (SETTINGS.albums.filters.search = '')}
+					>
+						<i class="fa-solid fa-xmark"></i>
+					</button>
+				{/if}
 			</div>
-			<div class="d-flex align-items-center gap-1">
+			<div class="d-flex align-items-center gap-2">
 				<div class="small text-dark">сначала:</div>
 				<button
-					class="btn btn-sm btn-dark"
+					class="btn btn-sm rounded-3"
 					onclick={() => (SETTINGS.albums.filters.isNewFirst = !SETTINGS.albums.filters.isNewFirst)}
 				>
 					{SETTINGS.albums.filters.isNewFirst ? 'новые' : 'старые'}

@@ -25,7 +25,12 @@
 	}: Props = $props();
 
 	let postColors = $derived(
-		post.inverted ? 'bg-4 p-2' : post.background ? `bg-${post.background} bg-20 p-2` : 'bg-body'
+		post.inverted
+			? // ? 'theme-inverse theme-contrast p-2'
+				'bg-primary bg-opacity-30 p-2'
+			: post.background
+				? `bg-${post.background} bg-opacity-30 p-2`
+				: 'bg-body'
 	);
 
 	let isTagMenuShow = $state(false);
@@ -140,7 +145,7 @@
 				{/if}
 			{/if}
 
-			<div class="d-flex flex-column gap-0 px-1 pt-1">
+			<div class="d-flex flex-column gap-0 px-1">
 				<div class="d-flex align-self-center justify-content-between w-100">
 					<b class="text-uppercase">{@html post.title}</b>
 				</div>

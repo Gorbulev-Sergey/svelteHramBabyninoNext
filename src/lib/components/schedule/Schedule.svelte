@@ -35,8 +35,8 @@
 		</div>
 		{#each Object.entries(schedule) as [date, item], i}
 			<div
-				class={`for-print ${new Date(date).getDay() == 0 ? 'bg-2 fg-danger bg-10' : 'bg-body'} 
-					${i == Object.keys(schedule).length - 1 ? 'rounded-bottom pb-1' : ''}`}
+				class={`for-print ${new Date(date).getDay() == 0 ? 'bg-2 fg-danger bg-opacity-80' : 'bg-body'} 
+					${i == Object.keys(schedule).length - 1 ? 'rounded-bottom rounded-3 pb-1' : ''}`}
 				style="display: grid; grid-template-columns: .16fr 1fr;"
 			>
 				<div
@@ -77,7 +77,7 @@
 				</div>
 			</div>
 			{#if i != Object.keys(schedule).length - 1}
-				<hr class="my-0 mx-0 p-0 border-secondary border-opacity-50" />
+				<hr class="my-0 mx-0 p-0 border-subtle border-opacity-40" />
 			{/if}
 		{/each}
 	{:else}
