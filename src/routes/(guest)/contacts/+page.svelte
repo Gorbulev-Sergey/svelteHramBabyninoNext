@@ -58,17 +58,6 @@
 								{item.title}
 								<div class="d-flex align-items-center gap-1">
 									{#if item.max && item.max != ''}
-										<!-- svelte-ignore a11y_consider_explicit_label -->
-										<!-- <a
-										hidden
-										class="fg-primary"
-										style="text-decoration: none;"
-										href="https://t.me/{item.phone}"
-										target="_blank"
-										title="Телеграм"
-										rel="noopener noreferrer">
-										<i class="fa-brands fa-telegram"></i>
-									</a> -->
 										<a
 											class="badge bg-primary text-decoration-none p-0"
 											href="https://max.ru/{item.max}"
@@ -122,12 +111,6 @@
 							class="rounded-3 mb-2 w-100 position-relative"
 							style="overflow:hidden; height:400px"
 						>
-							<!-- on:mousemove={e => {
-							if (e.shiftKey) isCanScroollMap = true;
-							else isCanScroollMap = false;
-						}}
-						on:mouseleave={e => (isCanScroollMap = false)} -->
-							<!-- <div class="position-absolute bg-dark bg-opacity-10 {isCanScroollMap ? 'd-none' : ''}" style="width:100%; height:100%"></div> -->
 							<iframe
 								title="карта"
 								src={contacts.address.yandexMapsUrl.replace(

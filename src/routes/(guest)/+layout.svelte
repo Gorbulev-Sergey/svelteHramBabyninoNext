@@ -1,7 +1,4 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import Footer from '#lib/components/Footer.svelte';
-	import Navigation from '#lib/components/Navigation.svelte';
 	import { type ITag } from '#lib/models/Tag';
 	import { db } from '#lib/settings/firebase';
 	import { SETTINGS } from '#lib/settings/settings.svelte';

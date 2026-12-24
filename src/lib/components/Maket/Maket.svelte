@@ -9,13 +9,14 @@
 	import { goto, refreshAll } from '$app/navigation';
 	import { getIdToken, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 	import { auth } from '#lib/settings/firebase.js';
+	import { logInSession, logOutSession } from '#lib/remote/firebase-admin.remote.ts';
 
 	interface IRoute {
-		name?: string;
-		url?: string;
+		title: string;
+		url: string;
 	}
 
-	let routesMain = [
+	let routesMain: IRoute[] = [
 		{
 			url: '/posts',
 			title: 'Публикации'
