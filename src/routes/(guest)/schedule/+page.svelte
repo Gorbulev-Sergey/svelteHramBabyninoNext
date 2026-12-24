@@ -37,29 +37,25 @@
 		<BreadCrumb
 			routes={[
 				{
-					title: `Расписание богослужений на `,
+					title: `Расписание богослужений`,
 					url: 'schedule'
 				}
 			]}
-		>
-			<MonthPicker title="" bind:date={SETTINGS.ADMIN.schedule.date} bind:month bind:year />
-		</BreadCrumb>
+		></BreadCrumb>
 	{/snippet}
-	<!-- {#snippet sub1()}
-		<div class="d-flex align-items-center justify-content-center gap-2">
-			<MonthPicker title="на дату:" bind:date={SETTINGS.ADMIN.schedule.date} bind:month bind:year />
-			<button
-				hidden
-				aria-label="Печать"
-				class="btn btn-dark text-light text-nowrap"
-				onclick={() => window.print()}
-			>
-				<i class="fa-solid fa-print"></i>
-			</button>
+	{#snippet sub()}
+		<div class="d-flex align-items-center justify-content-between">
+			<b class="ps-2 my-0">
+				Расписание богослужений на {monthToSring(
+					new Date(Number(year), Number(month) - 1)
+				).toUpperCase()}
+				{year} года
+			</b>
+			<MonthPicker title="дата:" bind:date={SETTINGS.ADMIN.schedule.date} bind:month bind:year />
 		</div>
-	{/snippet} -->
+	{/snippet}
 	<Container>
-		<PageTitle title="Расписание богослужений" />
+		<!-- <PageTitle title="Расписание богослужений" /> -->
 		<Schedule {schedule} />
 	</Container>
 </Maket>

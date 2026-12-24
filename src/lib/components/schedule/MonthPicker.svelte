@@ -14,7 +14,7 @@
 </script>
 
 <div class="d-flex align-items-center">
-	<div class="p-2 text-nowrap bg-transparent">{title}</div>
+	<small class="px-2 py-1 text-nowrap bg-transparent">{title}</small>
 	<div class="d-flex align-items-center rounded-3">
 		<button
 			title="предыдущий месяц"
