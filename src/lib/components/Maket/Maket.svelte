@@ -4,12 +4,13 @@
 	import 'bootstrap/dist/css/bootstrap.min.css';
 	import 'bootstrap-icons/font/bootstrap-icons.min.css';
 	import { Toaster } from '@gorbulevsv/toaster';
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { goto, refreshAll } from '$app/navigation';
 	import { getIdToken, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 	import { auth } from '#lib/settings/firebase.js';
 	import { logInSession, logOutSession } from '#lib/remote/firebase-admin.remote.ts';
+	import { SETTINGS } from '#lib/settings/settings.svelte.ts';
 
 	interface IRoute {
 		title: string;
@@ -65,6 +66,42 @@
 	}
 
 	let { breadCrumb, sub, children, data }: IProps = $props();
+
+	let changeTheme = (th: string, isSystem: boolean) => {
+		if (!isSystem) {
+			SETTINGS.theme.theme = th;
+			isSystem = false;
+			localStorage.setItem('theme', SETTINGS.theme.theme);
+			localStorage.setItem('SETTINGS.theme.isSystem', 'false');
+		} else {
+			// Определяем и переключаем светлую/тёмную тему
+			if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+				SETTINGS.theme.theme = 'dark';
+			} else {
+				SETTINGS.theme.theme = 'light';
+			}
+			isSystem = true;
+			localStorage.setItem('theme', SETTINGS.theme.theme);
+			localStorage.setItem('SETTINGS.theme.isSystem', 'true');
+		}
+	};
+
+	onMount(async () => {
+		if (localStorage.getItem('SETTINGS.theme.isSystem') == 'true') {
+			SETTINGS.theme.isSystem = true;
+			// Устанавливаем прослушиватель на изменение темы в системе
+			window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+				if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+					SETTINGS.theme.theme = 'dark';
+				} else {
+					SETTINGS.theme.theme = 'light';
+				}
+				localStorage.setItem('theme', SETTINGS.theme.theme);
+			});
+		} else {
+			SETTINGS.theme.isSystem = false;
+		}
+	});
 </script>
 
 <svelte:head>
@@ -86,9 +123,35 @@
 {/snippet}
 
 {#snippet addNav()}
-	<button title="Тема" class="btn btn-sm light rounded-3" onclick={toggleTheme}>
-		<i class="bi bi-sun"></i>
+	<button class="btn btn-sm rounded-3 border-0" title="тема оформления" data-bs-toggle="menu">
+		<i class="fa-regular fa-sun"></i>
 	</button>
+	<div class="menu border-0 shadow-sm rounded-3">
+		<button
+			class="menu-item rounded-3 {!SETTINGS.theme.isSystem && SETTINGS.theme.theme == 'light'
+				? 'fg-danger'
+				: ' text-dark'} w-100 text-start rounded-0 ps-3"
+			onclick={async () => changeTheme('light', false)}
+		>
+			Светлая тема
+		</button>
+		<button
+			class="menu-item rounded-3 {!SETTINGS.theme.isSystem && SETTINGS.theme.theme == 'dark'
+				? 'fg-danger'
+				: ' text-dark'} w-100 text-start rounded-0 ps-3"
+			onclick={async () => changeTheme('dark', false)}
+		>
+			Тёмная тема
+		</button>
+		<button
+			class="menu-item rounded-3 {SETTINGS.theme.isSystem
+				? 'fg-danger'
+				: ' text-dark'} w-100 text-start rounded-0 ps-3"
+			onclick={async () => changeTheme('', true)}
+		>
+			Как в системе
+		</button>
+	</div>
 	<button
 		title="пользователь"
 		class="btn px-1 btn-sm light border-0 rounded-3"
@@ -104,7 +167,7 @@
 	</button>
 	<div class="menu border-0 shadow-sm rounded-3">
 		{#if data.user && data.user.role === 'admin'}
-			<a class="menu-item rounded-3" href="/admin">Панель администратора</a>
+			<a class="menu-item rounded-3" href="/admin/posts">Панель администратора</a>
 		{/if}
 		{#if data.user}
 			<button
