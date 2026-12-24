@@ -14,6 +14,7 @@
 	let { data } = $props();
 	let tag = $derived(page.params.tag ?? 'главное');
 	let tags = $derived(data.tags);
+	let currentTag = $derived(tags.find((t) => t.name === tag));
 	let posts = $derived(data.posts.filter((v) => v[1].published));
 	let postsByTag = $derived(
 		posts
@@ -40,23 +41,29 @@
 		/>
 	{/snippet}
 	{#snippet sub()}
-		<div class="d-flex flex-wrap justify-content-start lg:justify-content-start gap-1 mt-2">
-			{#each tags as item, i}
-				<button
-					class="badge text-nowrap border-0 {item.name == page.params.tag
-						? 'bg-dark text-bg-dark'
-						: 'bg-secondary bg-opacity-10 text-bg-light'} "
-					onclick={async () => {
-						goto(`/posts/${item.name}`);
-					}}
-				>
-					#{item.name}
-				</button>
-			{/each}
+		<div class="d-flex gap-2">
+			<div class="d-flex flex-column {currentTag?.content ? 'w-50' : ''}">
+				<b class="px-2 text-nowrap">{currentTag?.description}</b>
+				<small class="ps-2">{@html currentTag?.content}</small>
+			</div>
+			<div class="flex-grow-1 d-flex flex-wrap justify-content-end lg:justify-content-end gap-1">
+				{#each tags as item, i}
+					<button
+						class="badge text-nowrap border-0 {item.name == page.params.tag
+							? 'bg-dark text-bg-dark'
+							: 'bg-secondary bg-opacity-10 text-bg-light'} "
+						onclick={async () => {
+							goto(`/posts/${item.name}`);
+						}}
+					>
+						#{item.name}
+					</button>
+				{/each}
+			</div>
 		</div>
 	{/snippet}
 	<Container>
-		<PageTitle title={tags.find((t) => t.name === tag)?.description} />
+		<!-- <PageTitle title={currentTag?.description} /> -->
 		<div class="mb-5">
 			<!--Для закреплённых-->
 			<div>
