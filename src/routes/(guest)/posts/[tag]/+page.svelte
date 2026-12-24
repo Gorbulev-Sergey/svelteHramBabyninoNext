@@ -8,6 +8,8 @@
 	import { SETTINGS } from '#lib/settings/settings.svelte.js';
 	import Large from '#lib/components/Breakpoint/Large.svelte';
 	import Small from '#lib/components/Breakpoint/Small.svelte';
+	import Maket from '#lib/components/Maket/Maket.svelte';
+	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
 
 	let { data } = $props();
 	let tag = $derived(page.params.tag ?? 'главное');
@@ -28,9 +30,17 @@
 	let keywords = $derived(`бабынино, храм, храм бабынино, ${title}`);
 </script>
 
-<Container>
-	<PageTitle {title} description={title} {keywords} _class="mb-4 position-relative">
-		<div class="d-flex flex-wrap justify-content-start lg:justify-content-end gap-1 mt-2">
+<Maket {data}>
+	{#snippet breadCrumb()}
+		<BreadCrumb
+			routes={[
+				{ title: 'Публикации', url: '/' },
+				{ title: tag, url: `posts/${tag}` }
+			]}
+		/>
+	{/snippet}
+	{#snippet sub()}
+		<div class="d-flex flex-wrap justify-content-start lg:justify-content-start gap-1 mt-2">
 			{#each tags as item, i}
 				<button
 					class="badge text-nowrap border-0 {item.name == page.params.tag
@@ -44,61 +54,65 @@
 				</button>
 			{/each}
 		</div>
-	</PageTitle>
-
-	<div class="mb-5">
-		<!--Для закреплённых-->
-		<div>
-			{#each pinnedPosts.filter((p) => p[1].isHorisontal) as [uid, post], i}
-				<PostHorizontal {uid} {post} />
-			{/each}
+	{/snippet}
+	<Container>
+		<PageTitle title={tags.find((t) => t.name === tag)?.description} />
+		<div class="mb-5">
+			<!--Для закреплённых-->
+			<div>
+				{#each pinnedPosts.filter((p) => p[1].isHorisontal) as [uid, post], i}
+					<PostHorizontal {uid} {post} />
+				{/each}
+			</div>
+			<!--Для закреплённых-->
+			<div
+				class="row row-cols-1 md:row-cols-2 lg:row-cols-{SETTINGS.posts.columns -
+					0} gx-4 gy-5 flex-row-reverse justify-content-center"
+			>
+				{#each pinnedPosts.filter((p) => !p[1].isHorisontal) as [uid, post], i}
+					<Post {uid} {post} />
+				{/each}
+			</div>
 		</div>
-		<!--Для закреплённых-->
+
+		<!--Для не закреплённых-->
 		<div
-			class="row row-cols-1 md:row-cols-2 lg:row-cols-{SETTINGS.posts.columns -
-				0} gx-4 gy-5 flex-row-reverse justify-content-center"
+			class="row row-cols-1 md:row-cols-2 lg:row-cols-{SETTINGS.posts
+				.columns} gx-4 gy-5 justify-content-center"
 		>
-			{#each pinnedPosts.filter((p) => !p[1].isHorisontal) as [uid, post], i}
+			{#each notPinnedPostsForShow as [uid, post], i}
 				<Post {uid} {post} />
 			{/each}
 		</div>
-	</div>
 
-	<!--Для не закреплённых-->
-	<div
-		class="row row-cols-1 md:row-cols-2 lg:row-cols-{SETTINGS.posts
-			.columns} gx-4 gy-5 justify-content-center"
-	>
-		{#each notPinnedPostsForShow as [uid, post], i}
-			<Post {uid} {post} />
-		{/each}
-	</div>
-
-	{#if notPinnedPosts.length > notPinnedPostsForShow.length}
-		<div class="d-flex justify-content-center w-100 mt-4">
-			<Large>
-				<button
-					class="btn rounded-3 border-0 px-5"
-					onclick={() => {
-						SETTINGS.posts.showedPosts[tag] = SETTINGS.posts.showedPosts[tag] + SETTINGS.posts.step;
-					}}
-				>
-					Загрузить ещё...
-				</button>
-			</Large>
-			<Small>
-				<button
-					class="btn bg-secondary bg-opacity-10 text-bg-light border-0 w-100"
-					onclick={() => {
-						SETTINGS.posts.showedPosts[tag] = SETTINGS.posts.showedPosts[tag] + SETTINGS.posts.step;
-					}}
-				>
-					Загрузить ещё...
-				</button>
-			</Small>
-		</div>
-	{/if}
-</Container>
+		{#if notPinnedPosts.length > notPinnedPostsForShow.length}
+			<div class="d-flex justify-content-center w-100 mt-4">
+				<Large>
+					<button
+						class="btn rounded-3 border-0 px-5"
+						onclick={() => {
+							SETTINGS.posts.showedPosts[tag] =
+								SETTINGS.posts.showedPosts[tag] + SETTINGS.posts.step;
+						}}
+					>
+						Загрузить ещё...
+					</button>
+				</Large>
+				<Small>
+					<button
+						class="btn bg-secondary bg-opacity-10 text-bg-light border-0 w-100"
+						onclick={() => {
+							SETTINGS.posts.showedPosts[tag] =
+								SETTINGS.posts.showedPosts[tag] + SETTINGS.posts.step;
+						}}
+					>
+						Загрузить ещё...
+					</button>
+				</Small>
+			</div>
+		{/if}
+	</Container>
+</Maket>
 
 <style>
 	.scroll::-webkit-scrollbar {

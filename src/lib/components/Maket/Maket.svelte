@@ -1,20 +1,50 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.png';
+	import favicon from '#lib/assets/favicon.svg';
 	import max from '#lib/assets/max.svg';
 	import 'bootstrap/dist/css/bootstrap.min.css';
 	import 'bootstrap-icons/font/bootstrap-icons.min.css';
-	import type { IRoute } from '#lib/models/Route.ts';
 	import { Toaster } from '@gorbulevsv/toaster';
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
-	import { auth } from '#lib/settings/firebase.ts';
-	import { logInSession, logOutSession } from '#lib/remoutes/firebase-admin.remote.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import { getIdToken, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+	import { auth } from '#lib/settings/firebase.js';
 
-	const routes: IRoute[] = [
-		{ name: 'Публикации', url: '/' },
-		{ name: 'Расписание', url: '/schedule' }
+	interface IRoute {
+		name?: string;
+		url?: string;
+	}
+
+	let routesMain = [
+		{
+			url: '/posts',
+			title: 'Публикации'
+		},
+		{
+			url: '/schedule',
+			title: 'Расписание'
+		},
+		// {
+		// 	url: '/posts/св. писание',
+		// 	title: 'Святое Писание'
+		// },
+		{
+			url: '/posts/о нашем храме',
+			title: 'О храме'
+		},
+
+		{
+			url: '/posts/видео',
+			title: 'Видео'
+		},
+		{
+			url: '/photos',
+			title: 'Фотографии'
+		},
+		{
+			url: '/contacts',
+			title: 'Контакты'
+		}
 	];
 
 	function toggleTheme() {
@@ -42,13 +72,15 @@
 </svelte:head>
 
 {#snippet mainNav()}
-	{#each routes as route}
+	{#each routesMain as route}
 		<a
-			class="btn btn-sm light {page.url.pathname === route.url
+			class="btn btn-sm bg-transparent {page.url.pathname.includes(route.url)
 				? 'fw-bold'
 				: ''} rounded-3 text-uppercase px-2"
-			href={route.url}>{@html route.name}</a
+			href={route.url}
 		>
+			{@html route.title}
+		</a>
 	{/each}
 {/snippet}
 
@@ -81,8 +113,10 @@
 					await logOutSession();
 					await refreshAll();
 					goto('/');
-				}}>Выйти</button
+				}}
 			>
+				Выйти
+			</button>
 		{:else}
 			<button
 				class="menu-item rounded-3"
@@ -92,27 +126,19 @@
 
 					await logInSession(idToken);
 					await refreshAll();
-				}}>Войти через Google</button
+				}}
 			>
+				Войти через Google
+			</button>
 		{/if}
 	</div>
 {/snippet}
 
 {#snippet footer()}
-	<div class="d-flex flex-column align-items-center w-100 light p-6" style="min-height: 10em;">
+	<div class="d-flex flex-column align-items-center w-100 p-6 bg-1" style="min-height: 10em;">
 		<div class="container flex-grow-1 d-flex flex-column align-items-center flex-wrap row-gap-1">
 			<div class="flex-grow-1 d-flex flex-wrap align-items-center justify-content-center gap-1">
 				<b class="mb-0">Контакты для связи:</b>
-				<div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-1">
-					<i>храм:</i>
-					<div class="d-flex flex-lg-row flex-wrap text-nowrap align-items-center gap-1">
-						<a
-							class="badge bg-dark text-light text-decoration-none"
-							href="tel:89029346362"
-							target="_blank">+79029346362</a
-						>,
-					</div>
-				</div>
 				<div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-1">
 					<i>иерей Алексий (настоятель):</i>
 					<div class="d-flex flex-wrap text-nowrap justify-content-center align-items-center gap-1">
@@ -121,13 +147,17 @@
 							href="https://max.ru/101623517"
 							target="_blank"
 							style="width: 1.7em; height: 1.7em;"
-							title="Max"><img src={max} alt="" /></a
+							title="Max"
 						>
+							<img src={max} alt="" />
+						</a>
 						<a
 							class="badge bg-dark text-light text-decoration-none"
 							href="tel:89208768928"
-							target="_blank">+79208768928</a
-						>,
+							target="_blank"
+						>
+							+79208768928
+						</a>,
 					</div>
 				</div>
 
@@ -139,13 +169,17 @@
 							href="https://max.ru/44254244"
 							target="_blank"
 							style="width: 1.7em; height: 1.7em;"
-							title="Max"><img src={max} alt="" /></a
+							title="Max"
 						>
+							<img src={max} alt="" />
+						</a>
 						<a
 							class="badge bg-dark text-light text-decoration-none"
 							href="tel:89105163686"
-							target="_blank">+79105163686</a
+							target="_blank"
 						>
+							+79105163686
+						</a>
 					</div>
 				</div>
 			</div>
@@ -171,7 +205,7 @@
 {/snippet}
 
 <div class="sticky-top w-100">
-	<div class="d-flex flex-column px-3 py-2 light">
+	<div class="d-flex flex-column px-3 py-2 bg-1">
 		<div class="d-flex align-items-center px-1">
 			<div class="d-flex align-items-center gap-0 flex-wrap">
 				<a class="btn bg-transparent rounded-3 px-2" href="/">
@@ -185,13 +219,13 @@
 			</div>
 		</div>
 		{#if sub}
-			<div class="px-3 pt-1 pb-2">
+			<div class="ps-2 pe-1 pt-0 pb-2">
 				{@render sub?.()}
 			</div>
 		{/if}
 	</div>
 </div>
-<div class="container my-8" style="min-height: 100dvh;">
+<div class="container my-6" style="min-height: 100dvh;">
 	{@render children?.()}
 </div>
 

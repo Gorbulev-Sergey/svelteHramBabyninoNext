@@ -41,7 +41,7 @@
 	class="d-flex justify-content-between lg:flex-nowrap flex-wrap align-items-start mb-3 no-print gap-3 mx-1 {_class}"
 >
 	<div class="d-flex justify-content-between align-items-baseline">
-		<b class="text-dark py-1 text-nowrap fw-bold text-uppercase" style="font-size: 1.1em;">
+		<b class="text-dark py-1 text-nowrap fw-bold text-uppercase ps-2" style="font-size: 1.1em;">
 			{@html title}
 		</b>
 		{@render center?.()}

@@ -55,8 +55,8 @@
 	});
 </script>
 
-{#if browser}
-	<Navigation
+<!-- {#if browser}
+	 <Navigation
 		title="<div class='text-uppercase'><b>Храм</b> <b class='fg-danger'>Вознесения Господня</b></div>"
 		{routesLeft}
 		{routesRight}
@@ -66,4 +66,6 @@
 	</div>
 
 	<Footer />
-{/if}
+{/if} -->
+
+{@render children?.()}

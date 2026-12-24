@@ -15,7 +15,7 @@
 
 <div class="d-flex align-items-center">
 	<div class="p-2 text-nowrap bg-transparent">{title}</div>
-	<div class="d-flex align-items-center rounded">
+	<div class="d-flex align-items-center rounded-3">
 		<button
 			title="предыдущий месяц"
 			class="btn btn-sm border-0 rounded-3 rounded-end-0 px-2"
@@ -25,7 +25,7 @@
 			<i class="fa-solid fa-chevron-left"></i>
 		</button>
 		<input
-			class="form-control form-control-sm text-center rounded-0 border-0 justify-content-center ps-1 z-1"
+			class="form-control form-control-sm rounded-0 border-1 border-muted border-opacity-20 justify-content-center px-4 z-1"
 			type="month"
 			bind:value={date}
 		/>
