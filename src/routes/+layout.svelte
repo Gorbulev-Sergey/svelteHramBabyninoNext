@@ -1,5 +1,6 @@
 <script>
 	import Theme from '#lib/components/Theme.svelte';
+	import { Toaster } from '@gorbulevsv/toaster';
 	import 'bootstrap/dist/css/bootstrap.min.css';
 	// import '@fortawesome/fontawesome-free/css/all.min.css';
 
@@ -9,3 +10,5 @@
 <Theme />
 
 {@render children?.()}
+
+<Toaster />

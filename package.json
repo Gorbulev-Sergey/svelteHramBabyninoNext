@@ -30,9 +30,11 @@
 	},
 	"dependencies": {
 		"@fortawesome/fontawesome-free": "^7.3.1",
+		"@gorbulevsv/toaster": "^0.0.13",
 		"bootstrap": "^6.0.0-alpha.2",
 		"bootstrap-icons": "^1.13.2",
 		"firebase": "^13.5.1",
+		"firebase-admin": "^14.7.0",
 		"swiper": "^14.5.0"
 	}
 }

@@ -40,7 +40,7 @@ export let SETTINGS = $state({
 	},
 	albums: {
 		columns: 4,
-		step: 8,
+		step: 12,
 		pages: 1,
 		filters: {
 			search: '',
