@@ -22,7 +22,7 @@
 			onclick={() =>
 				(date = new Date(Number(year), Number(month) - 1, 1).toISOString().slice(0, 7))}
 		>
-			<i class="fa-solid fa-chevron-left"></i>
+			<i class="bi bi-chevron-left"></i>
 		</button>
 		<input
 			class="form-control form-control-sm rounded-0 border-1 border-muted border-opacity-20 justify-content-center px-4 z-1"
@@ -34,7 +34,7 @@
 			class="btn btn-sm border-0 rounded-0 px-2"
 			onclick={() => (date = new Date().toISOString().slice(0, 7))}
 		>
-			<i class="fa-solid fa-rotate-left"></i>
+			<i class="bi bi-arrow-counterclockwise"></i>
 		</button>
 		<button
 			title="следующий месяц"
@@ -42,7 +42,7 @@
 			onclick={() =>
 				(date = new Date(Number(year), Number(month) + 1, 1).toISOString().slice(0, 7))}
 		>
-			<i class="fa-solid fa-chevron-right"></i>
+			<i class="bi bi-chevron-right"></i>
 		</button>
 	</div>
 </div>

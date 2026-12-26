@@ -124,7 +124,7 @@
 
 {#snippet addNav()}
 	<button class="btn btn-sm rounded-3 border-0" title="тема оформления" data-bs-toggle="menu">
-		<i class="fa-regular fa-sun"></i>
+		<i class="bi bi-brightness-high"></i>
 	</button>
 	<div class="menu border-0 shadow-sm rounded-3">
 		<button

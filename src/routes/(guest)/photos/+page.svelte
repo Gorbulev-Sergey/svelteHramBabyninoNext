@@ -48,7 +48,7 @@
 				<!-- Строка поиска -->
 				<div class="d-flex border-0 rounded-3 flex-nowrap">
 					<div class="p-1 rounded-start">
-						<i class="fa-solid fa-magnifying-glass"></i>
+						<i class="bi bi-search"></i>
 					</div>
 					<input
 						class="form-control form-control-sm rounded-3 bg-white text-dark border-0"
@@ -61,7 +61,7 @@
 							class="btn btn-sm bg-white border-0"
 							onclick={() => (SETTINGS.albums.filters.search = '')}
 						>
-							<i class="fa-solid fa-xmark"></i>
+							<i class="bi bi-x-lg"></i>
 						</button>
 					{/if}
 				</div>
