@@ -35,10 +35,10 @@
 			title: 'О храме'
 		},
 
-		{
-			url: '/posts/видео',
-			title: 'Видео'
-		},
+		// {
+		// 	url: '/posts/видео',
+		// 	title: 'Видео'
+		// },
 		{
 			url: '/photos',
 			title: 'Фотографии'
@@ -61,11 +61,12 @@
 	interface IProps {
 		breadCrumb?: Snippet;
 		sub?: Snippet;
+		banner?: Snippet;
 		children?: Snippet;
 		data: any;
 	}
 
-	let { breadCrumb, sub, children, data }: IProps = $props();
+	let { breadCrumb, sub, banner, children, data }: IProps = $props();
 
 	let changeTheme = (th: string, isSystem: boolean) => {
 		if (!isSystem) {
@@ -289,10 +290,12 @@
 		{/if}
 	</div>
 </div>
-<div class="container my-6" style="min-height: 100dvh;">
+
+<div class="container mt-6 mb-12" style={banner ? '' : 'min-height: 100dvh;'}>
 	{@render children?.()}
 </div>
 
+{@render banner?.()}
 {@render footer?.()}
 
 <Toaster />

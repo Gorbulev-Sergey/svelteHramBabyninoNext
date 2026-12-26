@@ -30,7 +30,7 @@
 				'bg-primary bg-opacity-30 p-2'
 			: post.background
 				? `bg-${post.background} bg-opacity-30 p-2`
-				: 'bg-body'
+				: 'bg-body bg-opacity-50'
 	);
 
 	let isTagMenuShow = $state(false);

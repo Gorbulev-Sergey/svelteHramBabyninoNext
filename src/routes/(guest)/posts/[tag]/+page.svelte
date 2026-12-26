@@ -15,6 +15,9 @@
 	let tag = $derived(page.params.tag ?? 'главное');
 	let tags = $derived(data.tags);
 	let currentTag = $derived(tags.find((t) => t.name === tag));
+	let currentBanner = $derived(
+		data.banners.at(tags.findIndex((t) => t.name === currentTag?.name)) || data.banners.at(0)
+	);
 	let posts = $derived(data.posts.filter((v) => v[1].published));
 	let postsByTag = $derived(
 		posts
@@ -61,6 +64,10 @@
 				{/each}
 			</div>
 		</div>
+	{/snippet}
+
+	{#snippet banner()}
+		<img class="w-100" src={currentBanner} alt="" />
 	{/snippet}
 	<Container>
 		<!-- <PageTitle title={currentTag?.description} /> -->
