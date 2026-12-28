@@ -153,50 +153,6 @@
 			Как в системе
 		</button>
 	</div>
-	<button
-		title="пользователь"
-		class="btn px-1 btn-sm light border-0 rounded-3"
-		data-bs-toggle="menu"
-	>
-		{#if data.user && data.user.picture}
-			<span class="avatar avatar-xs">
-				<img class="avatar-img rounded-3" src={data.user.picture} alt="" />
-			</span>
-		{:else}
-			<i class="bi bi-person"></i>
-		{/if}
-	</button>
-	<div class="menu border-0 shadow-sm rounded-3">
-		{#if data.user && data.user.role === 'admin'}
-			<a class="menu-item rounded-3" href="/admin/posts">Панель администратора</a>
-		{/if}
-		{#if data.user}
-			<button
-				class="menu-item rounded-3"
-				onclick={async () => {
-					await auth.signOut();
-					await logOutSession();
-					await refreshAll();
-					goto('/');
-				}}
-			>
-				Выйти
-			</button>
-		{:else}
-			<button
-				class="menu-item rounded-3"
-				onclick={async () => {
-					const result = await signInWithPopup(auth, new GoogleAuthProvider());
-					const idToken = await getIdToken(result.user);
-
-					await logInSession(idToken);
-					await refreshAll();
-				}}
-			>
-				Войти через Google
-			</button>
-		{/if}
-	</div>
 {/snippet}
 
 {#snippet footer()}
@@ -250,7 +206,46 @@
 			</div>
 
 			<div class="mb-0 fw-bold text-center">
-				<i class="bi bi-c-circle"></i>
+				<div title="пользователь" class="d-inline-block" data-bs-toggle="menu">
+					{#if data.user && data.user.picture}
+						<span class="avatar avatar-xs">
+							<img class="avatar-img rounded-3" src={data.user.picture} alt="" />
+						</span>
+					{:else}
+						<i class="bi bi-c-circle"></i>
+					{/if}
+				</div>
+				<div class="menu border-0 shadow-sm rounded-3">
+					{#if data.user && data.user.role === 'admin'}
+						<a class="menu-item rounded-3" href="/admin/posts">Панель администратора</a>
+					{/if}
+					{#if data.user}
+						<button
+							class="menu-item rounded-3"
+							onclick={async () => {
+								await auth.signOut();
+								await logOutSession();
+								await refreshAll();
+								goto('/');
+							}}
+						>
+							Выйти
+						</button>
+					{:else}
+						<button
+							class="menu-item rounded-3"
+							onclick={async () => {
+								const result = await signInWithPopup(auth, new GoogleAuthProvider());
+								const idToken = await getIdToken(result.user);
+
+								await logInSession(idToken);
+								await refreshAll();
+							}}
+						>
+							Войти через Google
+						</button>
+					{/if}
+				</div>
 				Калужская область, посёлок Бабынино, храм "Вознесения Господня", {new Date().getFullYear()}
 				год
 			</div>
