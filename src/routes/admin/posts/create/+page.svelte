@@ -130,13 +130,23 @@
 	{/snippet}
 	{#snippet sub()}
 		<div class="d-flex flex-wrap justify-content-between align-items-center">
-			<div class="nav nav-pills">
-				<a class="btn text-dark border-0 me-1 active" data-bs-toggle="pill" href="#cover">
+			<div class="nav gap-2">
+				<button
+					class="btn btn-sm rounded-3 border-0 active"
+					data-bs-toggle="tab"
+					data-bs-target="#cover"
+				>
 					Обложка
-				</a>
-				<a class="btn text-dark border-0" data-bs-toggle="pill" href="#content">Содержимое</a>
+				</button>
+				<button
+					class="btn btn-sm rounded-3 border-0"
+					data-bs-toggle="tab"
+					data-bs-target="#content"
+				>
+					Содержимое
+				</button>
 			</div>
-			<div class="d-flex align-items-center flex-wrap gap-3 me-3">
+			<div class="d-flex align-items-center flex-wrap gap-1">
 				<SelectorColors
 					title="background"
 					list={Object.keys(Colors)}
