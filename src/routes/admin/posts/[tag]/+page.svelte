@@ -344,7 +344,6 @@
 		<!-- pinned -->
 		{#each [...filteredPosts].filter(([uid, item]) => item.pinned) as [uid, post]}
 			{@render postSnippet?.(uid, post)}
-			<!-- <Post {uid} {post}></Post> -->
 		{/each}
 	</div>
 
@@ -354,7 +353,6 @@
 			.filter(([uid, post]) => !post.pinned)
 			.slice(0, SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name]) as [uid, post]}
 			{@render postSnippet?.(uid, post)}
-			<!-- <Post {uid} {post}></Post> -->
 		{/each}
 	</div>
 

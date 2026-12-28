@@ -10,7 +10,7 @@
 		selectedTag?: ITag;
 		selectedTags: ITag[];
 		_class?: string;
-		isTagsListShow: boolean;
+		isTagsListShow?: boolean;
 		onSelect?: () => void;
 	}
 
@@ -22,7 +22,7 @@
 		_class = '',
 		isTagsListShow = true,
 		onSelect = () => {
-			tags = tags.filter(t => !selectedTags.includes(t));
+			tags = tags.filter((t) => !selectedTags.includes(t));
 		}
 	}: IProps = $props();
 
@@ -33,7 +33,8 @@
 
 <div
 	class="d-flex justify-content-center text-center align-items-center flex-wrap gap-1
-	 {tags.length == 0 ? 'hide' : ''} {_class}">
+	 {tags.length == 0 ? 'hide' : ''} {_class}"
+>
 	<TagSelector
 		{title}
 		{tags}
@@ -42,11 +43,12 @@
 			if (selectedTag.name != '') {
 				if (!selectedTags) selectedTags = [];
 				selectedTags = [...selectedTags, selectedTag];
-				tags = tags.filter(t => t.name != selectedTag.name);
+				tags = tags.filter((t) => t.name != selectedTag.name);
 				selectedTag = _Tag();
 				onSelect();
 			}
-		}} />
+		}}
+	/>
 	{#if selectedTags && isTagsListShow}
 		<div class="d-flex justify-content-center align-items-center flex-wrap gap-0">
 			{#each selectedTags as item}
@@ -54,9 +56,10 @@
 					{item}
 					onDelete={() => {
 						tags = [...tags, item];
-						selectedTags = selectedTags.filter(t => t.name != item.name);
+						selectedTags = selectedTags.filter((t) => t.name != item.name);
 						onSelect();
-					}} />
+					}}
+				/>
 			{/each}
 		</div>
 	{/if}
