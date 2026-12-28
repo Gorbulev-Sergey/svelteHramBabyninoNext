@@ -1,19 +1,14 @@
 <script lang="ts">
-	import { onValue, ref, remove, update } from 'firebase/database';
-	import { onMount } from 'svelte';
-	import TagManager from '#lib/components/tags/TagManager.svelte';
-	import FilterTags from '#lib/components/posts/FilterTags.svelte';
-	import PinButton from '#lib/components/PinButton.svelte';
-	import Pin from '#lib/components/Pin.svelte';
-	import PageTitle from '#lib/components/admin/PageTitle.svelte';
-	import Post from '#lib/components/posts/Post.svelte';
-	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
-	import { Tag, type ITag } from '#lib/models/Tag.ts';
-	import { type IPost } from '#lib/models/Post.ts';
-	import { db } from '#lib/settings/firebase.js';
-	import { EFixedUnfixed, SETTINGS } from '#lib/settings/settings.svelte.ts';
 	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
+	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
+	import Post from '#lib/components/posts/Post.svelte';
+	import { type IPost } from '#lib/models/Post.js';
+	import { Tag, type ITag } from '#lib/models/Tag.js';
+	import { db } from '#lib/settings/firebase.js';
+	import { EFixedUnfixed, SETTINGS } from '#lib/settings/settings.svelte.js';
 	import { page } from '$app/state';
+	import { onValue, ref } from 'firebase/database';
+	import { onMount } from 'svelte';
 
 	let { data } = $props();
 	let posts: [string, IPost][] = $state([]);
@@ -67,7 +62,7 @@
 	});
 
 	onMount(async () => {
-		onValue(ref(db, '/tags'), (s) => {
+		onValue(ref(db, 'tags'), (s) => {
 			if (s.exists()) {
 				tags = Object.values(s.val());
 				tags.push(Tag('все вместе', 'Все вместе'));
@@ -77,7 +72,7 @@
 				);
 			}
 		});
-		onValue(ref(db, '/posts'), (s) => {
+		onValue(ref(db, 'posts'), (s) => {
 			if (s.exists()) {
 				posts = Object.entries(s.val());
 			}
@@ -276,7 +271,7 @@
 						class="badge text-nowrap rounded-3 {item.name == page.params.tag
 							? 'bg-3'
 							: 'bg-transparent'}"
-						href={`posts/${item.name}`}
+						href={`/posts/${item.name}`}
 					>
 						#{item.name}
 					</a>
