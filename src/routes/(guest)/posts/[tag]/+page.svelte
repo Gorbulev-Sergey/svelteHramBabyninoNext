@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Container from '#lib/components/Container.svelte';
 	import { goto } from '$app/navigation';
-	import PageTitle from '#lib/components/PageTitle.svelte';
 	import PostHorizontal from '#lib/components/posts/PostHorizontal.svelte';
 	import Post from '#lib/components/posts/Post.svelte';
 	import { page } from '$app/state';

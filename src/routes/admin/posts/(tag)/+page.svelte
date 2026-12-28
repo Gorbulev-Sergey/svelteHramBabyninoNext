@@ -1,20 +1,25 @@
 <script lang="ts">
-	import { db } from '#lib/settings/firebase';
 	import { onValue, ref, remove, update } from 'firebase/database';
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
 	import TagManager from '#lib/components/tags/TagManager.svelte';
 	import FilterTags from '#lib/components/posts/FilterTags.svelte';
 	import PinButton from '#lib/components/PinButton.svelte';
 	import Pin from '#lib/components/Pin.svelte';
 	import PageTitle from '#lib/components/admin/PageTitle.svelte';
-	import { type ITag, Tag } from '#lib/models/Tag';
-	import { type IPost, Post as _Post } from '#lib/models/Post';
 	import Post from '#lib/components/posts/Post.svelte';
-	import { EFixedUnfixed, SETTINGS } from '#lib/settings/settings.svelte';
+	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
+	import { Tag, type ITag } from '#lib/models/Tag.ts';
+	import { type IPost } from '#lib/models/Post.ts';
+	import { db } from '#lib/settings/firebase.js';
+	import { EFixedUnfixed, SETTINGS } from '#lib/settings/settings.svelte.ts';
+	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
+	import { page } from '$app/state';
 
+	let { data } = $props();
 	let posts: [string, IPost][] = $state([]);
 	let tags: ITag[] = $state([]);
+	let tag = $derived(page.params.tag ?? 'главное');
+	let currentTag = $derived(tags.find((t) => t.name === tag));
 	let filteredPosts = $derived.by(() => {
 		let p: [string, IPost][] = [];
 		switch (SETTINGS.ADMIN.posts.filters.tag.name) {
@@ -62,7 +67,6 @@
 	});
 
 	onMount(async () => {
-		SETTINGS.ADMIN.Header = header;
 		onValue(ref(db, '/tags'), (s) => {
 			if (s.exists()) {
 				tags = Object.values(s.val());
@@ -150,12 +154,8 @@
 				- {filteredPosts.length}
 			</div>
 		</div>
-		<button class="btn btn-dark" onclick={() => goto('/admin/posts/create')}>Создать</button>
+		<a class="btn btn-dark" href={'/admin/posts/create'}>Создать</a>
 	</PageTitle>
-{/snippet}
-
-{#snippet subtitle1(r: number, d: string)}
-	<div>dghfgh</div>
 {/snippet}
 
 {#snippet subtitle(p: IPost, uid: string)}
@@ -218,9 +218,9 @@
 					/>
 				</div>
 				<div class="d-flex flex-wrap">
-					<button title="" class="btn btn-sm me-1" onclick={() => goto(`/admin/posts/edit/${uid}`)}>
+					<a title="" class="btn btn-sm me-1" href={`/admin/posts/edit/${uid}`}>
 						<i class="fa-solid fa-pencil"></i>
-					</button>
+					</a>
 					<div class="dropdown dropend">
 						<button title="" class="btn btn-sm" data-bs-toggle="dropdown">
 							<i class="fa-solid fa-trash fg-danger"></i>
@@ -245,29 +245,62 @@
 	</Post>
 {/snippet}
 
-<div class="row row-cols-1 row-cols-md-{SETTINGS.ADMIN.posts.columns.now} g-3 mb-3">
-	<!-- pinned -->
-	{#each [...filteredPosts].filter(([uid, item]) => item.pinned) as [uid, item]}
-		{@render post(uid, item)}
-	{/each}
-</div>
+<MaketAdmin {data}>
+	{#snippet breadCrumb()}
+		<BreadCrumb
+			routes={[
+				{ title: 'Публикации', url: '/admin/posts' },
+				{ title: tag, url: `admin/posts/${tag}` }
+			]}
+			hasStartArrow={false}
+		/>
+	{/snippet}
 
-<div class="row row-cols-1 row-cols-md-{SETTINGS.ADMIN.posts.columns.now} g-2">
-	<!-- not pinned -->
-	{#each [...filteredPosts]
-		.filter(([uid, item]) => !item.pinned)
-		.slice(0, SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name]) as [uid, item]}
-		{@render post(uid, item)}
-	{/each}
-</div>
+	{#snippet sub()}
+		<div class="d-flex gap-2">
+			<div class="d-flex flex-column great-vibes-regular {currentTag?.content ? 'w-50' : ''}">
+				<b class="px-2 text-nowrap">{currentTag?.description}</b>
+				<small class="ps-2">{@html currentTag?.content}</small>
+			</div>
+			<div class="flex-grow-1 d-flex flex-wrap justify-content-end lg:justify-content-end gap-0">
+				{#each tags as item, i}
+					<a
+						class="badge text-nowrap rounded-3 {item.name == page.params.tag
+							? 'bg-3'
+							: 'bg-transparent'}"
+						href={`posts/${item.name}`}
+					>
+						#{item.name}
+					</a>
+				{/each}
+			</div>
+		</div>
+	{/snippet}
 
-{#if SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name] < filteredPosts.length}
-	<button
-		class="btn text-dark w-100 mt-3"
-		onclick={() =>
-			(SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name] +=
-				SETTINGS.ADMIN.posts.columns.now)}
-	>
-		Загрузить ещё...
-	</button>
-{/if}
+	<div class="row row-cols-1 md:row-cols-{SETTINGS.ADMIN.posts.columns.now} g-4 mb-4">
+		<!-- pinned -->
+		{#each [...filteredPosts].filter(([uid, item]) => item.pinned) as [uid, post]}
+			<Post {uid} {post}></Post>
+		{/each}
+	</div>
+
+	<div class="row row-cols-1 md:row-cols-{SETTINGS.ADMIN.posts.columns.now} g-4">
+		<!-- not pinned -->
+		{#each [...filteredPosts]
+			.filter(([uid, post]) => !post.pinned)
+			.slice(0, SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name]) as [uid, post]}
+			<Post {uid} {post}></Post>
+		{/each}
+	</div>
+
+	{#if SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name] < filteredPosts.length}
+		<button
+			class="btn rounded-3 mt-3"
+			onclick={() =>
+				(SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name] +=
+					SETTINGS.ADMIN.posts.columns.now)}
+		>
+			Загрузить ещё...
+		</button>
+	{/if}
+</MaketAdmin>

@@ -11,9 +11,13 @@ export let SETTINGS = $state({
 	ADMIN: {
 		Header: {} as Snippet<[]>,
 		schedule: { date: new Date().toISOString().slice(0, 7) },
-		isCompactMode: false,
+		sidebar: {
+			width: 0,
+			height: 100,
+			isOpen: true
+		},
 		posts: {
-			columns: { now: 4, max: 6 },
+			columns: { now: 5, max: 10 },
 			step: 4,
 			pages: 1,
 			showedPosts: { главное: 4 } as { [key: string]: number },
