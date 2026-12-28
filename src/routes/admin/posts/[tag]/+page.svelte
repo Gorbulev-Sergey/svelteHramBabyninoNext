@@ -271,7 +271,10 @@
 						class="badge text-nowrap rounded-3 {item.name == page.params.tag
 							? 'bg-3'
 							: 'bg-transparent'}"
-						href={`/posts/${item.name}`}
+						href={`/admin/posts/${item.name}`}
+						onclick={() => {
+							SETTINGS.ADMIN.posts.filters.tag.name = item.name;
+						}}
 					>
 						#{item.name}
 					</a>
