@@ -27,7 +27,7 @@
 	let postColors = $derived(
 		post.inverted
 			? // ? 'theme-inverse theme-contrast p-2'
-				'bg-primary bg-opacity-30 p-2'
+				'theme-inverse theme-contrast p-2'
 			: post.background
 				? `bg-${post.background} bg-opacity-30 p-2`
 				: 'bg-body bg-opacity-50'
