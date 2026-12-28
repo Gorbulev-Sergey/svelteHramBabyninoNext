@@ -200,7 +200,7 @@
 {/snippet}
 
 {#snippet footer()}
-	<div class="d-flex flex-column align-items-center w-100 p-6 bg-1" style="min-height: 10em;">
+	<div class="d-flex flex-column align-items-center w-100 p-6 bg-1" style="min-height: 8em;">
 		<div class="container flex-grow-1 d-flex flex-column align-items-center flex-wrap row-gap-1">
 			<div class="flex-grow-1 d-flex flex-wrap align-items-center justify-content-center gap-1">
 				<b class="mb-0">Контакты для связи:</b>
@@ -255,11 +255,15 @@
 				год
 			</div>
 
-			<a href="https://tips.tips/000469265" class="btn dark rounded-3 mt-1" target="_blank">
+			<a
+				href="https://tips.tips/000469265"
+				class="btn btn-solid theme-inverse rounded-3 mt-1"
+				target="_blank"
+			>
 				Поддержать наш храм
 			</a>
 
-			<a class="btn btn-sm light-1 rounded-3 mt-2 mb-1 px-3 py-2" href="#top">
+			<a class="btn btn-sm rounded-3 mt-2 px-3 py-2" href="#top">
 				<div class="d-flex flex-column align-items-center justify-content-center text-center">
 					<i class="bi bi-chevron-up"></i>
 					<div>Наверх</div>

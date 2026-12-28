@@ -86,7 +86,11 @@
 			</div>
 		</b>
 		<div>
-			<a href="https://tips.tips/000469265" class="btn rounded-3 mt-1" target="_blank">
+			<a
+				href="https://tips.tips/000469265"
+				class="btn-solid theme-inverse rounded-3 mt-1"
+				target="_blank"
+			>
 				Поддержать наш храм
 			</a>
 		</div>

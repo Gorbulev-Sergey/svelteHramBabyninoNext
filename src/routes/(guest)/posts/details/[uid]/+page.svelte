@@ -36,7 +36,7 @@
 	{#snippet sub()}
 		<div class="d-flex align-items-center justify-content-between gap-3">
 			{@render buttonBack?.()}
-			<b class="text-uppercase">{post.title}</b>
+			<b class="great-vibes-regular">{post.title}</b>
 		</div>
 	{/snippet}
 	<Container>

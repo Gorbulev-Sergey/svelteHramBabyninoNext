@@ -14,6 +14,10 @@
 <Toaster />
 
 <style>
+	:global(html) {
+		/* Для плавного скролла к якорям */
+		scroll-behavior: smooth;
+	}
 	:global(.great-vibes-regular) {
 		font-family: 'Great Vibes', cursive;
 		font-size: 1.4em;
