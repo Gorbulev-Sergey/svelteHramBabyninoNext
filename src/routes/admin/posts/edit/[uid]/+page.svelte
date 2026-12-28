@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
 	import Pin from '#lib/components/Pin.svelte';
 	import TagManager from '#lib/components/tags/TagManager.svelte';
 	import { Tag, type ITag } from '#lib/models/Tag';
@@ -16,6 +15,7 @@
 	import { SETTINGS } from '#lib/settings/settings.svelte.js';
 	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
 	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
+	import { page } from '$app/state';
 
 	let { data } = $props();
 	let tags: ITag[] = $state([]);
@@ -29,7 +29,6 @@
 	);
 
 	onMount(async () => {
-		SETTINGS.ADMIN.Header = header;
 		onValue(ref(db, '/tags'), (s) => {
 			if (s.exists()) {
 				tags = Object.values(s.val());
@@ -54,7 +53,7 @@
 					class="btn btn-sm btn-solid theme-inverse rounded-3"
 					onclick={async () => {
 						if (post.title != '') {
-							update(ref(db, `/posts/${$page.params.uid}`), post);
+							update(ref(db, `/posts/${page.params.uid}`), post);
 							goto('/admin/posts');
 						}
 					}}
