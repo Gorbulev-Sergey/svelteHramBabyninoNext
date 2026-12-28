@@ -12,3 +12,11 @@
 {@render children?.()}
 
 <Toaster />
+
+<style>
+	:global(.great-vibes-regular) {
+		font-family: 'Great Vibes', cursive;
+		font-size: 1.4em;
+		line-height: 1em;
+	}
+</style>

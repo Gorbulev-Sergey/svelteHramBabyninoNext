@@ -18,7 +18,7 @@
 	{/snippet}
 	{#snippet sub()}
 		<div class="d-flex align-items-center justify-content-between">
-			<b class="ps-2 my-0">Контактная информация </b>
+			<b class="ps-2 my-0 great-vibes-regular">Контактная информация </b>
 			<div class="d-flex align-items-center gap-1">
 				<small>cмотрите нас в:</small>
 				{#each contacts.socialNetworks as item}

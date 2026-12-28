@@ -45,12 +45,14 @@
 	{/snippet}
 	{#snippet sub()}
 		<div class="d-flex align-items-center justify-content-between">
-			<b class="ps-2 my-0">
-				Расписание богослужений на {monthToSring(
-					new Date(Number(year), Number(month) - 1)
-				).toUpperCase()}
-				{year} года
-			</b>
+			<div class="ps-2 my-0 great-vibes-regular">
+				<b>
+					Расписание богослужений на
+					{monthToSring(new Date(Number(year), Number(month) - 1))}
+					{year}
+					года
+				</b>
+			</div>
 			<MonthPicker title="дата:" bind:date={SETTINGS.ADMIN.schedule.date} bind:month bind:year />
 		</div>
 	{/snippet}

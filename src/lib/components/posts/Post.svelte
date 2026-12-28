@@ -136,12 +136,12 @@
 			{:else if post.cover && post.cover?.image}
 				{#if !post.isImageHeightFull}
 					<div
-						class="img-fluid rounded"
+						class="img-fluid rounded-3"
 						style="background-image: url({post.cover?.image});
 					 background-repeat: no-repeat; background-position: center; background-size: cover; min-height:12em ;					 "
 					></div>
 				{:else}
-					<img class="img-fluid rounded" src={post.cover?.image} alt="" />
+					<img class="img-fluid rounded-3" src={post.cover?.image} alt="" />
 				{/if}
 			{/if}
 
@@ -159,7 +159,7 @@
 				{#if post.content}
 					<div class="d-flex align-items-center my-1">
 						<button
-							class="btn btn-sm {!post.inverted ? 'btn-dark text-light' : ' text-dark'}"
+							class="btn btn-sm rounded-3"
 							onclick={() => {
 								if (uid) goto(`/posts/details/${uid}?returnUrl=${page.url.pathname}`);
 							}}

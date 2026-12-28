@@ -43,7 +43,7 @@
 	{/snippet}
 	{#snippet sub()}
 		<div class="d-flex align-items-center justify-content-between">
-			<b class="ps-2 my-0">{title}</b>
+			<div class="ps-2 my-0 great-vibes-regular"><b>{title}</b></div>
 			<div class="d-flex align-items-center justify-content-end gap-2">
 				<!-- Строка поиска -->
 				<div class="d-flex border-0 rounded-3 flex-nowrap">

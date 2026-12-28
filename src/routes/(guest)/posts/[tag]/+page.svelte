@@ -45,16 +45,16 @@
 	{/snippet}
 	{#snippet sub()}
 		<div class="d-flex gap-2">
-			<div class="d-flex flex-column {currentTag?.content ? 'w-50' : ''}">
+			<div class="d-flex flex-column great-vibes-regular {currentTag?.content ? 'w-50' : ''}">
 				<b class="px-2 text-nowrap">{currentTag?.description}</b>
 				<small class="ps-2">{@html currentTag?.content}</small>
 			</div>
-			<div class="flex-grow-1 d-flex flex-wrap justify-content-end lg:justify-content-end gap-1">
+			<div class="flex-grow-1 d-flex flex-wrap justify-content-end lg:justify-content-end gap-0">
 				{#each tags as item, i}
 					<button
-						class="badge text-nowrap border-0 {item.name == page.params.tag
-							? 'bg-dark text-bg-dark'
-							: 'bg-secondary bg-opacity-10 text-bg-light'} "
+						class="badge text-nowrap rounded-3 {item.name == page.params.tag
+							? 'bg-3'
+							: 'bg-transparent'} "
 						onclick={async () => {
 							goto(`/posts/${item.name}`);
 						}}
@@ -103,7 +103,7 @@
 			<div class="d-flex justify-content-center w-100 mt-4">
 				<Large>
 					<button
-						class="btn rounded-3 border-0 px-5"
+						class="btn rounded-3 border-0 px-5 mt-6"
 						onclick={() => {
 							SETTINGS.posts.showedPosts[tag] =
 								SETTINGS.posts.showedPosts[tag] + SETTINGS.posts.step;

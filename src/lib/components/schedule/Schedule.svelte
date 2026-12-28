@@ -19,17 +19,17 @@
 	{#if Object.keys(schedule).length > 0}
 		<div class="mb-1 no-print" style="display: grid; grid-template-columns: .15fr 1fr;">
 			<div class="text-center py-2 px-2" style="min-width: 8.2em;">
-				<span class="badge bg-dark text-light">Дата</span>
+				<span class="badge bg-2 rounded-3">Дата</span>
 			</div>
 			<div style="display: grid; grid-template-columns: 1fr .1fr .4fr">
 				<div class="py-2 text-start ps-4 pe-2" style="min-width: 13em;">
-					<span class="badge bg-dark text-light">Праздник</span>
+					<span class="badge bg-2 rounded-3">Праздник</span>
 				</div>
 				<div class="py-2 text-center px-2" style="min-width: 5em;">
-					<span class="badge bg-dark text-light">Время</span>
+					<span class="badge bg-2 rounded-3">Время</span>
 				</div>
 				<div class="py-2 text-start ps-4 pe-2" style="min-width: 10em;">
-					<span class="badge bg-dark text-light">Богослужение</span>
+					<span class="badge bg-2 rounded-3">Богослужение</span>
 				</div>
 			</div>
 		</div>
