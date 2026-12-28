@@ -130,24 +130,24 @@
 	<div class="menu border-0 shadow-sm rounded-3">
 		<button
 			class="menu-item rounded-3 {!SETTINGS.theme.isSystem && SETTINGS.theme.theme == 'light'
-				? 'fg-danger'
-				: ' text-dark'} w-100 text-start rounded-0 ps-3"
+				? 'fw-bold'
+				: ' '} w-100 text-start rounded-0 ps-3"
 			onclick={async () => changeTheme('light', false)}
 		>
 			Светлая тема
 		</button>
 		<button
 			class="menu-item rounded-3 {!SETTINGS.theme.isSystem && SETTINGS.theme.theme == 'dark'
-				? 'fg-danger'
-				: ' text-dark'} w-100 text-start rounded-0 ps-3"
+				? 'fw-bold'
+				: ''} w-100 text-start rounded-0 ps-3"
 			onclick={async () => changeTheme('dark', false)}
 		>
 			Тёмная тема
 		</button>
 		<button
 			class="menu-item rounded-3 {SETTINGS.theme.isSystem
-				? 'fg-danger'
-				: ' text-dark'} w-100 text-start rounded-0 ps-3"
+				? 'fw-bold'
+				: ' '} w-100 text-start rounded-0 ps-3"
 			onclick={async () => changeTheme('', true)}
 		>
 			Как в системе
