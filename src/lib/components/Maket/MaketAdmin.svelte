@@ -163,7 +163,7 @@
 <div class="w-100">
 	<aside
 		bind:clientWidth={SETTINGS.ADMIN.sidebar.width}
-		class="position-fixed light"
+		class="position-fixed bg-2"
 		style="height: {SETTINGS.ADMIN.sidebar.height}dvh;"
 	>
 		<div
@@ -211,7 +211,7 @@
 		</div>
 	</aside>
 	<main class="flex-grow-1" style="margin-left: {SETTINGS.ADMIN.sidebar.width}px;">
-		<div class="sticky-top px-4 pt-3 pb-1 bg-body w-100" style="margin-left: .25px;">
+		<div class="sticky-top px-4 pt-3 pb-1 bg-1 w-100" style="margin-left: .25px;">
 			<div class="d-flex align-items-center gap-1 w-100">
 				<div class="d-flex align-items-center gap-2">
 					{@render breadCrumb?.()}
@@ -229,7 +229,7 @@
 			{/if}
 		</div>
 
-		<main class="px-4 pt-3 pb-9">
+		<main class="p-6 pb-9">
 			{@render children?.()}
 		</main>
 	</main>
