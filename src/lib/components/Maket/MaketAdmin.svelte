@@ -330,7 +330,7 @@
 			{/if}
 		</div>
 
-		<main class="p-6 pb-9">
+		<main class="p-4 pb-9">
 			{@render children?.()}
 		</main>
 	</main>

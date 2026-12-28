@@ -30,171 +30,189 @@
 		});
 
 		onCodeFormated(result.substring(1, result.length - 3));
-		//return result.substring(1, result.length - 3);
 	}
 </script>
 
-<div class={_class}>
+<div class="d-flex align-items-center gap-1">
 	{#if !isCodeShow}
 		<!--Отменить, Повторить-->
-		<div class="btn-group btn-group-sm me-1">
-			<button class="btn text-dark" title="Отменить" onclick={() => document.execCommand('undo')}>
-				<i class="fas fa-undo" />
+		<div class="d-flex align-items-center">
+			<button
+				class="btn-icon btn-sm rounded-0 rounded-start-3"
+				title="Отменить"
+				onclick={() => document.execCommand('undo')}
+			>
+				<i class="bi bi-arrow-counterclockwise"></i>
 			</button>
-			<button class="btn text-dark" title="Повторить" onclick={() => document.execCommand('redo')}>
-				<i class="fas fa-redo" />
+			<button
+				class="btn-icon btn-sm rounded-0 rounded-end-3"
+				title="Повторить"
+				onclick={() => document.execCommand('redo')}
+			>
+				<i class="bi bi-arrow-clockwise"></i>
 			</button>
 		</div>
 		<!--Стили-->
-		<div class="btn-group btn-group-sm me-1">
-			<div class="dropdown d-inline">
+		<div>
+			<button class="btn btn-sm rounded-3" data-bs-toggle="menu" title="Стиль текста">
+				Обычный<i class="bi bi-chevron-down"></i>
+			</button>
+			<div class="menu rounded-3 border-0">
 				<button
-					class="btn btn-sm text-dark dropdown-toggle"
-					data-bs-toggle="dropdown"
-					title="Стиль текста"
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('formatBlock', false, 'P')}
 				>
 					Обычный
 				</button>
-				<div class="dropdown-menu">
-					<button
-						class="dropdown-item"
-						onclick={() => document.execCommand('formatBlock', false, 'P')}
-					>
-						Обычный
-					</button>
-					<button
-						class="dropdown-item"
-						onclick={() => document.execCommand('formatBlock', false, 'H1')}
-					>
-						<h1>Заголовок 1</h1>
-					</button>
-					<button
-						class="dropdown-item"
-						onclick={() => document.execCommand('formatBlock', false, 'H2')}
-					>
-						<h2>Заголовок 2</h2>
-					</button>
-					<button
-						class="dropdown-item"
-						onclick={() => document.execCommand('formatBlock', false, 'H3')}
-					>
-						<h3>Заголовок 3</h3>
-					</button>
-					<button
-						class="dropdown-item"
-						onclick={() => document.execCommand('formatBlock', false, 'H4')}
-					>
-						<h4>Заголовок 4</h4>
-					</button>
-					<button
-						class="dropdown-item"
-						onclick={() => document.execCommand('formatBlock', false, 'H5')}
-					>
-						<h5>Заголовок 5</h5>
-					</button>
-					<button
-						class="dropdown-item"
-						onclick={() => document.execCommand('formatBlock', false, 'H6')}
-					>
-						<h6>Заголовок 6</h6>
-					</button>
-				</div>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('formatBlock', false, 'H1')}
+				>
+					<h1>Заголовок 1</h1>
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('formatBlock', false, 'H2')}
+				>
+					<h2>Заголовок 2</h2>
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('formatBlock', false, 'H3')}
+				>
+					<h3>Заголовок 3</h3>
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('formatBlock', false, 'H4')}
+				>
+					<h4>Заголовок 4</h4>
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('formatBlock', false, 'H5')}
+				>
+					<h5>Заголовок 5</h5>
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('formatBlock', false, 'H6')}
+				>
+					<h6>Заголовок 6</h6>
+				</button>
 			</div>
 		</div>
 		<!--Названия шрифтов-->
-		<div class="btn-group btn-group-sm me-1">
-			<div class="dropdown d-inline">
+		<div class="">
+			<button class="btn btn-sm rounded-3" data-bs-toggle="menu" title="Название шрифта">
+				Segoe UI<i class="bi bi-chevron-down"></i>
+			</button>
+			<div class="menu rounded-3 border-0">
 				<button
-					class="btn btn-sm text-dark dropdown-toggle"
-					data-bs-toggle="dropdown"
-					title="Название шрифта"
+					class="menu-item rounded-3"
+					style="font-family:Arial"
+					onclick={() => document.execCommand('fontName', false, 'Arial')}
+				>
+					Arial
+				</button>
+				<button
+					class="menu-item rounded-3"
+					style="font-family:Consolas"
+					onclick={() => document.execCommand('fontName', false, 'Consolas')}
+				>
+					Consolas
+				</button>
+				<button
+					class="menu-item rounded-3"
+					style="font-family:'Roboto'"
+					onclick={() => document.execCommand('fontName', false, 'Roboto')}
+				>
+					Roboto
+				</button>
+				<button
+					class="menu-item rounded-3"
+					style="font-family:'Segoe UI'"
+					onclick={() => document.execCommand('fontName', false, 'Segoe UI')}
 				>
 					Segoe UI
 				</button>
-				<div class="dropdown-menu">
-					<button
-						class="dropdown-item"
-						style="font-family:Arial"
-						onclick={() => document.execCommand('fontName', false, 'Arial')}
-					>
-						Arial
-					</button>
-					<button
-						class="dropdown-item"
-						style="font-family:Consolas"
-						onclick={() => document.execCommand('fontName', false, 'Consolas')}
-					>
-						Consolas
-					</button>
-					<button
-						class="dropdown-item"
-						style="font-family:'Roboto'"
-						onclick={() => document.execCommand('fontName', false, 'Roboto')}
-					>
-						Roboto
-					</button>
-					<button
-						class="dropdown-item"
-						style="font-family:'Segoe UI'"
-						onclick={() => document.execCommand('fontName', false, 'Segoe UI')}
-					>
-						Segoe UI
-					</button>
-					<button
-						class="dropdown-item"
-						style="font-family:'Times New Roman'"
-						onclick={() => document.execCommand('fontName', false, 'Times New Roman')}
-					>
-						Times N.R.
-					</button>
-				</div>
+				<button
+					class="menu-item rounded-3"
+					style="font-family:'Times New Roman'"
+					onclick={() => document.execCommand('fontName', false, 'Times New Roman')}
+				>
+					Times N.R.
+				</button>
 			</div>
 		</div>
 		<!--Размер шрифтов-->
-		<div class="btn-group btn-group-sm me-1">
-			<div class="dropdown d-inline">
+		<div class="">
+			<button class="btn btn-sm rounded-3" data-bs-toggle="menu" title="Размер шрифта">
+				14 pt<i class="bi bi-chevron-down"></i>
+			</button>
+			<div class="menu rounded-3 border-0">
 				<button
-					class="btn btn-sm text-dark dropdown-toggle"
-					data-bs-toggle="dropdown"
-					title="Размер шрифта"
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('fontSize', false, 1)}
+				>
+					10 pt
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('fontSize', false, 2)}
+				>
+					12 pt
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('fontSize', false, 3)}
 				>
 					14 pt
 				</button>
-				<div class="dropdown-menu">
-					<button class="dropdown-item" onclick={() => document.execCommand('fontSize', false, 1)}>
-						10 pt
-					</button>
-					<button class="dropdown-item" onclick={() => document.execCommand('fontSize', false, 2)}>
-						12 pt
-					</button>
-					<button class="dropdown-item" onclick={() => document.execCommand('fontSize', false, 3)}>
-						14 pt
-					</button>
-					<button class="dropdown-item" onclick={() => document.execCommand('fontSize', false, 4)}>
-						16 pt
-					</button>
-					<button class="dropdown-item" onclick={() => document.execCommand('fontSize', false, 5)}>
-						18 pt
-					</button>
-					<button class="dropdown-item" onclick={() => document.execCommand('fontSize', false, 6)}>
-						22 pt
-					</button>
-					<button class="dropdown-item" onclick={() => document.execCommand('fontSize', false, 7)}>
-						24 pt
-					</button>
-				</div>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('fontSize', false, 4)}
+				>
+					16 pt
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('fontSize', false, 5)}
+				>
+					18 pt
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('fontSize', false, 6)}
+				>
+					22 pt
+				</button>
+				<button
+					class="menu-item rounded-3"
+					onclick={() => document.execCommand('fontSize', false, 7)}
+				>
+					24 pt
+				</button>
 			</div>
 		</div>
 		<!--Жирный, курсив, подчёркнутый-->
-		<div class="btn-group btn-group-sm me-1">
-			<button class="btn text-dark" title="Жирный" onclick={() => document.execCommand('bold')}>
+		<div class="d-flex align-items-center">
+			<button
+				class="btn-icon btn-sm rounded-0 rounded-start-3"
+				title="Жирный"
+				onclick={() => document.execCommand('bold')}
+			>
 				<i class="fas fa-bold" />
 			</button>
-			<button class="btn text-dark" title="Курсив" onclick={() => document.execCommand('italic')}>
+			<button
+				class="btn-icon btn-sm rounded-0"
+				title="Курсив"
+				onclick={() => document.execCommand('italic')}
+			>
 				<i class="fas fa-italic" />
 			</button>
 			<button
-				class="btn text-dark"
+				class="btn-icon btn-sm rounded-0 rounded-end-3"
 				title="Подчёркнутый"
 				onclick={() => document.execCommand('underline')}
 			>
@@ -202,8 +220,8 @@
 			</button>
 		</div>
 		<!--Выравнивание текста-->
-		<div class="btn-group btn-group-sm me-1" data-bs-toggle="buttons">
-			<label class="btn text-dark active" title="Слева">
+		<div class="d-flex align-items-center" data-bs-toggle="buttons">
+			<label class="btn-icon btn-sm rounded-3 active" title="Слева">
 				<input
 					type="radio"
 					name="options"
@@ -214,7 +232,7 @@
 				/>
 				<i class="fas fa-align-left" />
 			</label>
-			<label class="btn text-dark" title="По центру">
+			<label class="btn-iconbtn-sm rounded-3" title="По центру">
 				<input
 					type="radio"
 					name="options"
@@ -224,7 +242,7 @@
 				/>
 				<i class="fas fa-align-center" />
 			</label>
-			<label class="btn text-dark" title="Справа">
+			<label class="btn-iconbtn-sm rounded-3" title="Справа">
 				<input
 					type="radio"
 					name="options"
@@ -234,7 +252,7 @@
 				/>
 				<i class="fas fa-align-right" />
 			</label>
-			<label class="btn text-dark" title="По ширине">
+			<label class="btn-iconbtn-sm rounded-3" title="По ширине">
 				<input
 					type="radio"
 					name="options"
@@ -246,18 +264,26 @@
 			</label>
 		</div>
 		<!--Списки-->
-		<div class="btn-group btn-group-sm me-1">
-			<button class="btn text-dark" onclick={() => document.execCommand('insertOrderedList')}>
+		<div class="d-flex align-items-center">
+			<button
+				title=""
+				class="btn-icon btn-sm rounded-3"
+				onclick={() => document.execCommand('insertOrderedList')}
+			>
 				<i class="fas fa-list-ol" />
 			</button>
-			<button class="btn text-dark" onclick={() => document.execCommand('insertUnorderedList')}>
+			<button
+				title=""
+				class="btn-icon btn-sm rounded-3"
+				onclick={() => document.execCommand('insertUnorderedList')}
+			>
 				<i class="fas fa-list-ul" />
 			</button>
 		</div>
 	{/if}
 
 	<button
-		class="btn btn-sm text-dark"
+		class="btn-icon btn-sm rounded-3"
 		title={isCodeShow ? 'Скрыть код' : 'Показать код'}
 		onclick={() => {
 			codeOnClick();
@@ -267,10 +293,12 @@
 		{#if isCodeShow}
 			<i class="fa-regular fa-file-lines" />
 		{:else}
-			<i class="fa-solid fa-code" />
+			<i class="bi bi-code-slash"></i>
 		{/if}
 	</button>
 	{#if isCodeShow}
-		<button class="btn btn-sm text-dark" onclick={() => formatCode(code)}>Форматировать код</button>
+		<button class="btn btn-sm rounded-3" onclick={() => formatCode(code)}>
+			Форматировать код
+		</button>
 	{/if}
 </div>

@@ -32,7 +32,7 @@
 </script>
 
 <div
-	class="d-flex justify-content-center text-center align-items-center flex-wrap gap-1
+	class="d-flex align-items-center flex-wrap gap-1
 	 {tags.length == 0 ? 'hide' : ''} {_class}"
 >
 	<TagSelector
@@ -50,7 +50,7 @@
 		}}
 	/>
 	{#if selectedTags && isTagsListShow}
-		<div class="d-flex justify-content-center align-items-center flex-wrap gap-0">
+		<div class="d-flex align-items-center flex-wrap gap-1">
 			{#each selectedTags as item}
 				<Tag
 					{item}

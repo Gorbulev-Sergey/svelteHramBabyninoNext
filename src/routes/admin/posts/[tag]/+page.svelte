@@ -174,17 +174,17 @@
 		<div class="d-flex align-items-center w-100">
 			<div class="flex-grow-1 d-flex align-items-center flex-wrap gap-1">
 				<!-- <TagManager
-						isTagsListShow={false}
-						title="Теги:"
-						tags={tags.filter((t: ITag) => !post.tags?.find((i) => i.name == t.name))}
-						bind:selectedTags={post.tags}
-						onSelect={() => {
-							update(ref(db, `/posts/${uid}`), post);
-						}}
-						_class={post.inverted ? 'text-dark' : ''}
-					/> -->
+					isTagsListShow={false}
+					title="Теги:"
+					tags={tags.filter((t: ITag) => !post.tags?.find((i) => i.name == t.name))}
+					bind:selectedTags={post.tags}
+					onSelect={() => {
+						update(ref(db, `/posts/${uid}`), post);
+					}}
+					_class={post.inverted ? 'text-dark' : ''}
+				/> -->
 				<Pin
-					classFontAwesome="fa-regular fa-eye"
+					iconClass="fa-regular fa-eye"
 					title="опубликовать"
 					_class="btn-icon btn-xs rounded-3"
 					bind:checked={post.published}
@@ -193,7 +193,7 @@
 					}}
 				/>
 				<Pin
-					classFontAwesome="fa-solid fa-thumbtack"
+					iconClass="fa-solid fa-thumbtack"
 					title="закрепить"
 					_class="btn-icon btn-xs rounded-3"
 					bind:checked={post.pinned}
@@ -202,7 +202,7 @@
 					}}
 				/>
 				<Pin
-					classFontAwesome="fa-solid fa-brush"
+					iconClass="fa-solid fa-brush"
 					_class="btn-icon btn-xs rounded-3"
 					title="инвертировать"
 					bind:checked={post.inverted}
