@@ -1,4 +1,4 @@
-import { Tag } from '#lib/models/Tag';
+import { Tag } from '#lib/models/Tag.ts';
 import type { Snippet } from 'svelte';
 
 export enum EFixedUnfixed {
@@ -17,10 +17,10 @@ export let SETTINGS = $state({
 			isOpen: true
 		},
 		posts: {
-			columns: { now: 5, max: 10 },
-			step: 4,
+			columns: { now: 5, max: 6 },
+			step: 5,
 			pages: 1,
-			showedPosts: { главное: 4 } as { [key: string]: number },
+			showedPosts: { главное: 5 } as { [key: string]: number },
 			filters: {
 				published: true,
 				pinned: false,

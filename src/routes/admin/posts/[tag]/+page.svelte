@@ -1,6 +1,8 @@
 <script lang="ts">
 	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
 	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
+	import Pin from '#lib/components/Pin.svelte';
+	import PinButton from '#lib/components/PinButton.svelte';
 	import Post from '#lib/components/posts/Post.svelte';
 	import { type IPost } from '#lib/models/Post.js';
 	import { Tag, type ITag } from '#lib/models/Tag.js';
@@ -153,7 +155,7 @@
 	</PageTitle>
 {/snippet}
 
-{#snippet subtitle(p: IPost, uid: string)}
+<!-- {#snippet subtitle(p: IPost, uid: string)}
 	<TagManager
 		isTagsListShow={false}
 		title="Теги:"
@@ -164,7 +166,7 @@
 		}}
 		_class={p.inverted ? 'text-dark' : ''}
 	/>
-{/snippet}
+{/snippet} -->
 
 {#snippet post(uid: string, post: IPost)}
 	<Post {uid} {post} _class="" isTagsShow={false}>
@@ -252,11 +254,69 @@
 	{/snippet}
 
 	{#snippet medium()}
-		<div class="d-flex align-items-center justify-content-end">
+		<div class="d-flex">
+			<div class="flex-grow-1 d-flex align-items-center justify-content-center gap-1">
+				<PinButton
+					titleNoPressed="сначала новые"
+					titlePressed="сначала старые"
+					onPressed={() => {
+						SETTINGS.ADMIN.posts.filters.isNewFirst = !SETTINGS.ADMIN.posts.filters.isNewFirst;
+					}}
+				/>
+				<PinButton
+					titleNoPressed="опубликованные"
+					titlePressed="неопубликованные"
+					onPressed={() => {
+						SETTINGS.ADMIN.posts.filters.published = !SETTINGS.ADMIN.posts.filters.published;
+					}}
+				/>
+				<div class="d-flex align-items-center gap-1">
+					<button
+						class="btn btn-xs rounded-3"
+						onclick={() => {
+							switch (SETTINGS.ADMIN.posts.filters.fixedUnfixed) {
+								case EFixedUnfixed['закреплённые']:
+									SETTINGS.ADMIN.posts.filters.fixedUnfixed = EFixedUnfixed['незакреплённые'];
+									break;
+								case EFixedUnfixed['незакреплённые']:
+									SETTINGS.ADMIN.posts.filters.fixedUnfixed =
+										EFixedUnfixed['закреплённые и незакреплённые'];
+									break;
+								case EFixedUnfixed['закреплённые и незакреплённые']:
+									SETTINGS.ADMIN.posts.filters.fixedUnfixed = EFixedUnfixed['закреплённые'];
+									break;
+							}
+						}}
+					>
+						<span>{EFixedUnfixed[SETTINGS.ADMIN.posts.filters.fixedUnfixed]}</span>
+					</button>
+					<button
+						class="btn btn-xs rounded-3"
+						onclick={() => {
+							SETTINGS.ADMIN.posts.columns.now >= SETTINGS.ADMIN.posts.columns.max
+								? (SETTINGS.ADMIN.posts.columns.now = 1)
+								: SETTINGS.ADMIN.posts.columns.now++;
+							localStorage.setItem(
+								'SETTINGS.ADMIN.posts.columns.now',
+								SETTINGS.ADMIN.posts.columns.now.toString()
+							);
+							tags.forEach(
+								(t) => (SETTINGS.ADMIN.posts.showedPosts[t.name] = SETTINGS.ADMIN.posts.columns.now)
+							);
+						}}
+					>
+						<div class="d-flex align-items-center gap-1">
+							<div>колонок</div>
+							<b>{SETTINGS.ADMIN.posts.columns.now}</b>
+						</div>
+					</button>
+				</div>
+			</div>
 			<a class="btn btn-sm btn-solid theme-inverse rounded-3" href="/admin/posts/create">
 				<i class="bi bi-plus-circle"></i>Создать
 			</a>
 		</div>
+		<div class="d-flex align-items-center justify-content-end gap-1"></div>
 	{/snippet}
 
 	{#snippet sub()}
@@ -300,13 +360,15 @@
 	</div>
 
 	{#if SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name] < filteredPosts.length}
-		<button
-			class="btn rounded-3 mt-3"
-			onclick={() =>
-				(SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name] +=
-					SETTINGS.ADMIN.posts.columns.now)}
-		>
-			Загрузить ещё...
-		</button>
+		<div class="d-flex align-items-center justify-content-center mt-6">
+			<button
+				class="btn btn-sm rounded-3"
+				onclick={() =>
+					(SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name] +=
+						SETTINGS.ADMIN.posts.columns.now)}
+			>
+				Загрузить ещё...
+			</button>
+		</div>
 	{/if}
 </MaketAdmin>
