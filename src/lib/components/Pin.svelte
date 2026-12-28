@@ -29,7 +29,7 @@
 		onChange();
 	}}
 >
-	<i class="{classFontAwesome} {!checked ? 'fg-secondary text-opacity-25' : ''}"></i>
+	<i class="{classFontAwesome} {!checked ? 'fg-3' : ''}"></i>
 
 	{#if text}
 		<small class="pb-1">{text}</small>

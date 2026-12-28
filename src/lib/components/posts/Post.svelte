@@ -81,8 +81,7 @@
 			</div>
 
 			{#if children}
-				<div class="mb-2">
-					<!--style="margin-left: -.25em; margin-right:-.5em" -->
+				<div class="">
 					{@render children?.()}
 				</div>
 			{/if}

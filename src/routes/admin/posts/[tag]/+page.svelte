@@ -4,12 +4,13 @@
 	import Pin from '#lib/components/Pin.svelte';
 	import PinButton from '#lib/components/PinButton.svelte';
 	import Post from '#lib/components/posts/Post.svelte';
+	import TagManager from '#lib/components/tags/TagManager.svelte';
 	import { type IPost } from '#lib/models/Post.js';
 	import { Tag, type ITag } from '#lib/models/Tag.js';
 	import { db } from '#lib/settings/firebase.js';
 	import { EFixedUnfixed, SETTINGS } from '#lib/settings/settings.svelte.js';
 	import { page } from '$app/state';
-	import { onValue, ref } from 'firebase/database';
+	import { onValue, ref, remove, update } from 'firebase/database';
 	import { onMount } from 'svelte';
 
 	let { data } = $props();
@@ -168,15 +169,11 @@
 	/>
 {/snippet} -->
 
-{#snippet post(uid: string, post: IPost)}
+{#snippet postSnippet(uid: string, post: IPost)}
 	<Post {uid} {post} _class="" isTagsShow={false}>
-		<div
-			class="p-2 bg-body-secondary bg-opacity-50 text-dark w-100 rounded-3"
-			style={post.cover?.image || post.cover?.video ? 'margin-bottom: -.5em;' : ''}
-		>
-			<div class="d-flex align-self-center justify-content-between">
-				<div class="d-flex justify-content-center flex-wrap gap-1">
-					<TagManager
+		<div class="d-flex align-items-center w-100">
+			<div class="flex-grow-1 d-flex align-items-center flex-wrap gap-1">
+				<!-- <TagManager
 						isTagsListShow={false}
 						title="Теги:"
 						tags={tags.filter((t: ITag) => !post.tags?.find((i) => i.name == t.name))}
@@ -185,56 +182,56 @@
 							update(ref(db, `/posts/${uid}`), post);
 						}}
 						_class={post.inverted ? 'text-dark' : ''}
-					/>
-					<Pin
-						classFontAwesome="fa-regular fa-eye"
-						title="опубликовать"
-						_class="btn btn-sm  text-dark p-2 text-center"
-						bind:checked={post.published}
-						onChange={() => {
-							update(ref(db, `/posts/${uid}`), post);
-						}}
-					/>
-					<Pin
-						classFontAwesome="fa-solid fa-thumbtack"
-						title="закрепить"
-						_class="btn btn-sm  text-dark p-2 text-center"
-						bind:checked={post.pinned}
-						onChange={() => {
-							update(ref(db, `/posts/${uid}`), post);
-						}}
-					/>
-					<Pin
-						classFontAwesome="fa-solid fa-brush"
-						_class="btn btn-sm  text-dark p-2 text-center"
-						title="инвертировать"
-						bind:checked={post.inverted}
-						onChange={() => {
-							update(ref(db, `/posts/${uid}`), post);
-						}}
-					/>
-				</div>
-				<div class="d-flex flex-wrap">
-					<a title="" class="btn btn-sm me-1" href={`/admin/posts/edit/${uid}`}>
-						<i class="fa-solid fa-pencil"></i>
-					</a>
-					<div class="dropdown dropend">
-						<button title="" class="btn btn-sm" data-bs-toggle="dropdown">
-							<i class="fa-solid fa-trash fg-danger"></i>
+					/> -->
+				<Pin
+					classFontAwesome="fa-regular fa-eye"
+					title="опубликовать"
+					_class="btn-icon btn-xs rounded-3"
+					bind:checked={post.published}
+					onChange={() => {
+						update(ref(db, `/posts/${uid}`), post);
+					}}
+				/>
+				<Pin
+					classFontAwesome="fa-solid fa-thumbtack"
+					title="закрепить"
+					_class="btn-icon btn-xs rounded-3"
+					bind:checked={post.pinned}
+					onChange={() => {
+						update(ref(db, `/posts/${uid}`), post);
+					}}
+				/>
+				<Pin
+					classFontAwesome="fa-solid fa-brush"
+					_class="btn-icon btn-xs rounded-3"
+					title="инвертировать"
+					bind:checked={post.inverted}
+					onChange={() => {
+						update(ref(db, `/posts/${uid}`), post);
+					}}
+				/>
+			</div>
+
+			<div class="d-flex align-items-center gap-1">
+				<a title="" class="btn-icon btn-xs rounded-3" href={`/admin/posts/edit/${uid}`}>
+					<i class="fa-solid fa-pencil"></i>
+				</a>
+				<button title="" class="btn-icon btn-xs rounded-3" data-bs-toggle="menu">
+					<i class="fa-solid fa-trash fg-danger"></i>
+				</button>
+				<div class="menu border-0 rounded-3 p-3">
+					<p>Вы действительно хотите удалить эту публикацию?</p>
+					<div class="d-flex align-items-center justify-content-between">
+						<button
+							class="btn btn-sm fg-danger rounded-3"
+							data-bs-toggle="dropdown"
+							onclick={() => {
+								remove(ref(db, `/posts/${uid}`));
+							}}
+						>
+							Удалить
 						</button>
-						<div class="dropdown-menu p-2 text-center">
-							<p>Вы действительно хотите удалить эту публикацию?</p>
-							<button class="btn btn-sm" data-bs-toggle="dropdown">Отмена</button>
-							<button
-								class="btn btn-sm fg-danger"
-								data-bs-toggle="dropdown"
-								onclick={() => {
-									remove(ref(db, `/posts/${uid}`));
-								}}
-							>
-								Удалить
-							</button>
-						</div>
+						<button class="btn btn-sm rounded-3" data-bs-toggle="dropdown">Отмена</button>
 					</div>
 				</div>
 			</div>
@@ -346,7 +343,8 @@
 	<div class="row row-cols-1 md:row-cols-{SETTINGS.ADMIN.posts.columns.now} g-4 mb-4">
 		<!-- pinned -->
 		{#each [...filteredPosts].filter(([uid, item]) => item.pinned) as [uid, post]}
-			<Post {uid} {post}></Post>
+			{@render postSnippet?.(uid, post)}
+			<!-- <Post {uid} {post}></Post> -->
 		{/each}
 	</div>
 
@@ -355,7 +353,8 @@
 		{#each [...filteredPosts]
 			.filter(([uid, post]) => !post.pinned)
 			.slice(0, SETTINGS.ADMIN.posts.showedPosts[SETTINGS.ADMIN.posts.filters.tag.name]) as [uid, post]}
-			<Post {uid} {post}></Post>
+			{@render postSnippet?.(uid, post)}
+			<!-- <Post {uid} {post}></Post> -->
 		{/each}
 	</div>
 
