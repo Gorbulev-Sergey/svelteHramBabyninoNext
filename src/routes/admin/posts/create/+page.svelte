@@ -7,12 +7,9 @@
 	import { auth, db } from '#lib/settings/firebase';
 	import { onValue, push, ref } from 'firebase/database';
 	import Editor from '#lib/components/posts/Editor.svelte';
-	import PageTitle from '#lib/components/admin/PageTitle.svelte';
-	import SubTitle from '#lib/components/admin/SubTitle.svelte';
 	import { onMount } from 'svelte';
 	import { Colors } from '#lib/models/Colors';
 	import SelectorColors from '#lib/components/SelectorColors.svelte';
-	import { SETTINGS } from '#lib/settings/settings.svelte';
 	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
 	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
 

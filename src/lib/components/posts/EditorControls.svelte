@@ -1,9 +1,9 @@
 <script lang="ts">
 	interface IProps {
-		code: string;
+		code?: string;
 		_class?: string;
-		codeOnClick: () => void;
-		onCodeFormated: (v: string) => void;
+		codeOnClick?: () => void;
+		onCodeFormated?: (v: string) => void;
 	}
 
 	let isCodeShow = $state(false);
@@ -33,7 +33,7 @@
 	}
 </script>
 
-<div class="d-flex align-items-center gap-1">
+<div class="d-flex align-items-center gap-1 {_class}">
 	{#if !isCodeShow}
 		<!--Отменить, Повторить-->
 		<div class="d-flex align-items-center">
@@ -202,82 +202,66 @@
 				title="Жирный"
 				onclick={() => document.execCommand('bold')}
 			>
-				<i class="fas fa-bold" />
+				<i class="bi bi-type-bold"></i>
 			</button>
 			<button
 				class="btn-icon btn-sm rounded-0"
 				title="Курсив"
 				onclick={() => document.execCommand('italic')}
 			>
-				<i class="fas fa-italic" />
+				<i class="bi bi-type-italic"></i>
 			</button>
 			<button
 				class="btn-icon btn-sm rounded-0 rounded-end-3"
 				title="Подчёркнутый"
 				onclick={() => document.execCommand('underline')}
 			>
-				<i class="fas fa-underline" />
+				<i class="bi bi-type-underline"></i>
 			</button>
 		</div>
 		<!--Выравнивание текста-->
-		<div class="d-flex align-items-center" data-bs-toggle="buttons">
-			<label class="btn-icon btn-sm rounded-3 active" title="Слева">
-				<input
-					type="radio"
-					name="options"
-					id="option1"
-					autocomplete="off"
-					checked
-					onclick={() => document.execCommand('justifyLeft')}
-				/>
-				<i class="fas fa-align-left" />
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+		<div class="btn-group btn-group-sm">
+			<label
+				class="btn-check btn-outline rounded-start-3"
+				onclick={() => document.execCommand('justifyLeft')}
+			>
+				<input type="radio" name="btnRadio" autocomplete="off" checked />
+				<i class="bi bi-text-left"></i>
 			</label>
-			<label class="btn-iconbtn-sm rounded-3" title="По центру">
-				<input
-					type="radio"
-					name="options"
-					id="option2"
-					autocomplete="off"
-					onclick={() => document.execCommand('justifyCenter')}
-				/>
-				<i class="fas fa-align-center" />
+
+			<label class="btn-check btn-outline" onclick={() => document.execCommand('justifyCenter')}>
+				<input type="radio" name="btnRadio" autocomplete="off" />
+				<i class="bi bi-text-center"></i>
 			</label>
-			<label class="btn-iconbtn-sm rounded-3" title="Справа">
-				<input
-					type="radio"
-					name="options"
-					id="option3"
-					autocomplete="off"
-					onclick={() => document.execCommand('justifyRight')}
-				/>
-				<i class="fas fa-align-right" />
+			<label class="btn-check btn-outline" onclick={() => document.execCommand('justifyRight')}>
+				<input type="radio" name="btnRadio" autocomplete="off" />
+				<i class="bi bi-text-right"></i>
 			</label>
-			<label class="btn-iconbtn-sm rounded-3" title="По ширине">
-				<input
-					type="radio"
-					name="options"
-					id="option4"
-					autocomplete="off"
-					onclick={() => document.execCommand('justifyFull')}
-				/>
-				<i class="fas fa-align-justify" />
+			<label
+				class="btn-check btn-outline rounded-end-3"
+				onclick={() => document.execCommand('justifyFull')}
+			>
+				<input type="radio" name="btnRadio" autocomplete="off" />
+				<i class="bi bi-justify"></i>
 			</label>
 		</div>
 		<!--Списки-->
 		<div class="d-flex align-items-center">
 			<button
 				title=""
-				class="btn-icon btn-sm rounded-3"
+				class="btn-icon btn-sm rounded-0 rounded-start-3"
 				onclick={() => document.execCommand('insertOrderedList')}
 			>
-				<i class="fas fa-list-ol" />
+				<i class="bi bi-list-ol"></i>
 			</button>
 			<button
 				title=""
-				class="btn-icon btn-sm rounded-3"
+				class="btn-icon btn-sm rounded-0 rounded-end-3"
 				onclick={() => document.execCommand('insertUnorderedList')}
 			>
-				<i class="fas fa-list-ul" />
+				<i class="bi bi-list-ul"></i>
 			</button>
 		</div>
 	{/if}
@@ -291,7 +275,7 @@
 		}}
 	>
 		{#if isCodeShow}
-			<i class="fa-regular fa-file-lines" />
+			<i class="bi bi-fonts"></i>
 		{:else}
 			<i class="bi bi-code-slash"></i>
 		{/if}
