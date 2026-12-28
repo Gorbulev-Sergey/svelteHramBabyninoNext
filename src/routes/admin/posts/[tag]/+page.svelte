@@ -256,6 +256,14 @@
 		/>
 	{/snippet}
 
+	{#snippet medium()}
+		<div class="d-flex align-items-center justify-content-end">
+			<a class="btn btn-sm btn-solid theme-inverse rounded-3" href="/admin/posts/create">
+				<i class="bi bi-plus-circle"></i>Создать
+			</a>
+		</div>
+	{/snippet}
+
 	{#snippet sub()}
 		<div class="d-flex gap-2">
 			<div class="d-flex flex-column great-vibes-regular {currentTag?.content ? 'w-50' : ''}">

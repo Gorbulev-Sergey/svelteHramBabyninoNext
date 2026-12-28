@@ -4,7 +4,7 @@
 	import 'bootstrap-icons/font/bootstrap-icons.min.css';
 	import { goto, refreshAll } from '$app/navigation';
 	import { Toaster } from '@gorbulevsv/toaster';
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { SETTINGS } from '#lib/settings/settings.svelte.ts';
 	import { auth } from '#lib/settings/firebase.js';
 	import { logOutSession } from '#lib/remote/firebase-admin.remote.ts';
@@ -89,6 +89,25 @@
 		refreshAll();
 	}
 
+	let changeTheme = (th: string, isSystem: boolean) => {
+		if (!isSystem) {
+			SETTINGS.theme.theme = th;
+			isSystem = false;
+			localStorage.setItem('theme', SETTINGS.theme.theme);
+			localStorage.setItem('SETTINGS.theme.isSystem', 'false');
+		} else {
+			// Определяем и переключаем светлую/тёмную тему
+			if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+				SETTINGS.theme.theme = 'dark';
+			} else {
+				SETTINGS.theme.theme = 'light';
+			}
+			isSystem = true;
+			localStorage.setItem('theme', SETTINGS.theme.theme);
+			localStorage.setItem('SETTINGS.theme.isSystem', 'true');
+		}
+	};
+
 	function toggleSidebar() {
 		cookieStore.set('sidebar', String(!SETTINGS.ADMIN.sidebar.isOpen));
 		SETTINGS.ADMIN.sidebar.isOpen = !SETTINGS.ADMIN.sidebar.isOpen;
@@ -102,6 +121,62 @@
 		children?: Snippet;
 		data?: any;
 	}
+
+	onMount(async () => {
+		// Работаем с темой
+		if (localStorage.getItem('SETTINGS.theme.isSystem') == 'true') {
+			SETTINGS.theme.isSystem = true;
+			// Устанавливаем прослушиватель на изменение темы в системе
+			window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+				if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+					SETTINGS.theme.theme = 'dark';
+				} else {
+					SETTINGS.theme.theme = 'light';
+				}
+				localStorage.setItem('theme', SETTINGS.theme.theme);
+			});
+		} else {
+			SETTINGS.theme.isSystem = false;
+		}
+
+		// Работаем с компактным/полным размером админ-панели
+		if (!localStorage.getItem('SETTINGS.ADMIN.isCompactMode'))
+			localStorage.setItem('SETTINGS.ADMIN.isCompactMode', String(SETTINGS.ADMIN.sidebar.isOpen));
+		else
+			SETTINGS.ADMIN.sidebar.isOpen =
+				localStorage.getItem('SETTINGS.ADMIN.isCompactMode') === 'true';
+
+		// Работаем с количеством колонок постов
+		if (!localStorage.getItem('SETTINGS.ADMIN.posts.columns.now'))
+			localStorage.setItem(
+				'SETTINGS.ADMIN.posts.columns.now',
+				String(SETTINGS.ADMIN.posts.columns.now)
+			);
+		else
+			SETTINGS.ADMIN.posts.columns.now = Number(
+				localStorage.getItem('SETTINGS.ADMIN.posts.columns.now')
+			);
+		// Работаем с количеством колонок альбомов
+		if (!localStorage.getItem('SETTINGS.ADMIN.albums.columns.now'))
+			localStorage.setItem(
+				'SETTINGS.ADMIN.albums.columns.now',
+				String(SETTINGS.ADMIN.albums.columns.now)
+			);
+		else
+			SETTINGS.ADMIN.albums.columns.now = Number(
+				localStorage.getItem('SETTINGS.ADMIN.albums.columns.now')
+			);
+		// Работаем с количеством колонок фотографий на странице хранилища
+		if (!localStorage.getItem('SETTINGS.ADMIN.albums.columns.now'))
+			localStorage.setItem(
+				'SETTINGS.ADMIN.albums.columns.now',
+				String(SETTINGS.ADMIN.albums.columns.now)
+			);
+		else
+			SETTINGS.ADMIN.albums.step = Number(
+				localStorage.getItem('SETTINGS.ADMIN.albums.columns.now')
+			);
+	});
 
 	let { breadCrumb, sub, medium, children, data }: IProps = $props();
 </script>
@@ -124,9 +199,35 @@
 
 {#snippet addNav()}
 	<nav class="d-flex align-items-center gap-1">
-		<button title="Тема" class="btn btn-sm rounded-3" onclick={toggleTheme}>
-			<i class="bi bi-sun"></i>
+		<button class="btn btn-sm rounded-3 border-0" title="тема оформления" data-bs-toggle="menu">
+			<i class="bi bi-brightness-high"></i>
 		</button>
+		<div class="menu border-0 shadow-sm rounded-3">
+			<button
+				class="menu-item rounded-3 {!SETTINGS.theme.isSystem && SETTINGS.theme.theme == 'light'
+					? 'fw-bold'
+					: ' '} w-100 text-start rounded-0 ps-3"
+				onclick={async () => changeTheme('light', false)}
+			>
+				Светлая тема
+			</button>
+			<button
+				class="menu-item rounded-3 {!SETTINGS.theme.isSystem && SETTINGS.theme.theme == 'dark'
+					? 'fw-bold'
+					: ''} w-100 text-start rounded-0 ps-3"
+				onclick={async () => changeTheme('dark', false)}
+			>
+				Тёмная тема
+			</button>
+			<button
+				class="menu-item rounded-3 {SETTINGS.theme.isSystem
+					? 'fw-bold'
+					: ' '} w-100 text-start rounded-0 ps-3"
+				onclick={async () => changeTheme('', true)}
+			>
+				Как в системе
+			</button>
+		</div>
 		<button
 			title=""
 			class="btn-icon btn-sm border-0 rounded-3"

@@ -50,16 +50,14 @@
 			</div>
 			<div class="flex-grow-1 d-flex flex-wrap justify-content-end lg:justify-content-end gap-0">
 				{#each tags as item, i}
-					<button
-						class="badge text-nowrap rounded-3 {item.name == page.params.tag
+					<a
+						class="badge text-nowrap rounded-3 {'admin/posts/' + item.name === page.params.tag
 							? 'bg-3'
 							: 'bg-transparent'} "
-						onclick={async () => {
-							goto(`/posts/${item.name}`);
-						}}
+						href={`/posts/${item.name}`}
 					>
 						#{item.name}
-					</button>
+					</a>
 				{/each}
 			</div>
 		</div>
