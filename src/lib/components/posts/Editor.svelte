@@ -21,7 +21,7 @@
 
 {#if !showCode}
 	<div
-		class="form-control rounded-3 border-secondary mb-3 overflow-hidden"
+		class="p-2 rounded-3 border border-secondary mb-3 overflow-hidden"
 		style="min-height: 20em;"
 		contenteditable="true"
 		bind:innerHTML={post.content}
