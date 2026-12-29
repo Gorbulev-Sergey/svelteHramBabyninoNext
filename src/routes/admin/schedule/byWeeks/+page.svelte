@@ -7,6 +7,8 @@
 	import WeekPicker from '#lib/components/schedule/WeekPicker.svelte';
 	import { SETTINGS } from '#lib/settings/settings.svelte';
 	import Schedule from '#lib/components/schedule/Schedule.svelte';
+	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
+	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
 
 	let year = $state(new Date().getFullYear());
 
@@ -86,6 +88,8 @@
 		SETTINGS.ADMIN.Header = header;
 		getData();
 	});
+
+	let { data } = $props();
 </script>
 
 {#snippet header()}
@@ -140,4 +144,66 @@
 	</PageTitle>
 {/snippet}
 
-<Schedule {schedule} />
+<MaketAdmin {data}>
+	{#snippet breadCrumb()}
+		<BreadCrumb
+			routes={[{ title: 'Расписание богослужений', url: '/admin/schedule' }]}
+			hasStartArrow={false}
+		/>
+	{/snippet}
+	{#snippet medium()}
+		<div class="d-flex align-items-center gap-1 justify-content-between">
+			<div class="d-flex align-items-center">
+				<div class="d-flex align-items-center rounded-3 gap-1 mx-2">
+					<WeekPicker
+						title="Год:"
+						min={1900}
+						max={3000}
+						bind:value={year}
+						onDown={() => getData()}
+						onUp={() => getData()}
+						style="width: 4em;"
+					/>
+					<WeekPicker
+						title="Недели с:"
+						bind:min={weekPicker.min}
+						bind:max={weekPicker.up}
+						bind:value={weekPicker.low}
+						onDown={() => getData()}
+						onUp={() => getData()}
+					/>
+					<WeekPicker
+						title="по:"
+						bind:min={weekPicker.low}
+						bind:max={weekPicker.max}
+						bind:value={weekPicker.up}
+						onDown={() => getData()}
+						onUp={() => getData()}
+					/>
+				</div>
+			</div>
+			<div class="d-flex align-items-center justify-content-end gap-1">
+				<a class="btn btn-xs rounded-3 text-nowrap" href="/admin/schedule">по неделям</a>
+				<button aria-label="Печать" class="btn btn-sm rounded-3" onclick={() => window.print()}>
+					<i class="fa-solid fa-print"></i>
+				</button>
+				<a
+					href="/admin/schedule/edit"
+					aria-label="Редактировать"
+					class="btn btn-sm btn-solid theme-inverse rounded-3"
+				>
+					Редактировать
+				</a>
+			</div>
+		</div>
+	{/snippet}
+	{#snippet sub()}
+		<div class="d-flex align-items-center justify-content-start">
+			<div class="small">
+				В <span class="badge bg-3">{year}</span> году
+				<span class="badge bg-3">{getWeeksInYear(year)}</span> недели
+			</div>
+		</div>
+	{/snippet}
+	<Schedule {schedule} />
+</MaketAdmin>
