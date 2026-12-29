@@ -78,17 +78,6 @@
 			icon: 'fa-solid fa-right-from-bracket'
 		}
 	];
-
-	function toggleTheme() {
-		let theme = document.querySelector('[data-bs-theme]');
-		theme?.setAttribute(
-			'data-bs-theme',
-			theme.getAttribute('data-bs-theme') == 'light' ? 'dark' : 'light'
-		);
-		cookieStore.set('theme', theme?.getAttribute('data-bs-theme') || 'light');
-		refreshAll();
-	}
-
 	let changeTheme = (th: string, isSystem: boolean) => {
 		if (!isSystem) {
 			SETTINGS.theme.theme = th;
@@ -140,11 +129,11 @@
 		}
 
 		// Работаем с компактным/полным размером админ-панели
-		if (!localStorage.getItem('SETTINGS.ADMIN.isCompactMode'))
-			localStorage.setItem('SETTINGS.ADMIN.isCompactMode', String(SETTINGS.ADMIN.sidebar.isOpen));
+		if (!localStorage.getItem('SETTINGS.ADMIN.sidebar.isOpen'))
+			localStorage.setItem('SETTINGS.ADMIN.sidebar.isOpen', String(SETTINGS.ADMIN.sidebar.isOpen));
 		else
 			SETTINGS.ADMIN.sidebar.isOpen =
-				localStorage.getItem('SETTINGS.ADMIN.isCompactMode') === 'true';
+				localStorage.getItem('SETTINGS.ADMIN.sidebar.isOpen') === 'true';
 
 		// Работаем с количеством колонок постов
 		if (!localStorage.getItem('SETTINGS.ADMIN.posts.columns.now'))

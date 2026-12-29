@@ -1,13 +1,5 @@
 <script lang="ts">
-	import Container from '#lib/components/admin/Container.svelte';
-	import IsAuth from '#lib/components/IsAuth.svelte';
-	import { onAuthStateChanged } from 'firebase/auth';
-	import { onValue, ref } from 'firebase/database';
-	import { onMount, type Snippet } from 'svelte';
-	import { goto } from '$app/navigation';
-	import { SETTINGS } from '#lib/settings/settings.svelte.ts';
-	import { auth, db } from '#lib/settings/firebase.js';
-	import type { IUser } from '#lib/models/admin/User.ts';
+	import type { Snippet } from 'svelte';
 
 	interface IProps {
 		children: Snippet;
@@ -81,85 +73,8 @@
 			icon: 'fa-solid fa-right-from-bracket'
 		}
 	];
-	let isCurrentUserAdmin = $state(false);
-	let activeRoute: IRoute = $state(routesLeft[0]);
 
 	let { children }: IProps = $props();
-
-	let changeTheme = (th: string, isSystem: boolean) => {
-		if (!isSystem) {
-			SETTINGS.theme.theme = th;
-			SETTINGS.theme.isSystem = false;
-			localStorage.setItem('theme', SETTINGS.theme.theme);
-			localStorage.setItem('SETTINGS.theme.isSystem', 'false');
-		} else {
-			// Определяем и переключаем светлую/тёмную тему
-			if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-				SETTINGS.theme.theme = 'dark';
-			} else {
-				SETTINGS.theme.theme = 'light';
-			}
-			SETTINGS.theme.isSystem = true;
-			localStorage.setItem('theme', SETTINGS.theme.theme);
-			localStorage.setItem('SETTINGS.theme.isSystem', 'true');
-		}
-	};
-
-	// onMount(async () => {
-	// 	// Работаем с темой
-	// 	if (localStorage.getItem('SETTINGS.theme.isSystem') == 'true') {
-	// 		SETTINGS.theme.isSystem = true;
-	// 		// Устанавливаем прослушиватель на изменение темы в системе
-	// 		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-	// 			if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-	// 				SETTINGS.theme.theme = 'dark';
-	// 			} else {
-	// 				SETTINGS.theme.theme = 'light';
-	// 			}
-	// 			localStorage.setItem('theme', SETTINGS.theme.theme);
-	// 		});
-	// 	} else {
-	// 		SETTINGS.theme.isSystem = false;
-	// 	}
-
-	// 	// Работаем с компактным/полным размером админ-панели
-	// 	if (!localStorage.getItem('SETTINGS.ADMIN.isCompactMode'))
-	// 		localStorage.setItem('SETTINGS.ADMIN.isCompactMode', String(SETTINGS.ADMIN.sidebar.isOpen));
-	// 	else
-	// 		SETTINGS.ADMIN.sidebar.isOpen =
-	// 			localStorage.getItem('SETTINGS.ADMIN.isCompactMode') === 'true';
-
-	// 	// Работаем с количеством колонок постов
-	// 	if (!localStorage.getItem('SETTINGS.ADMIN.posts.columns.now'))
-	// 		localStorage.setItem(
-	// 			'SETTINGS.ADMIN.posts.columns.now',
-	// 			String(SETTINGS.ADMIN.posts.columns.now)
-	// 		);
-	// 	else
-	// 		SETTINGS.ADMIN.posts.columns.now = Number(
-	// 			localStorage.getItem('SETTINGS.ADMIN.posts.columns.now')
-	// 		);
-	// 	// Работаем с количеством колонок альбомов
-	// 	if (!localStorage.getItem('SETTINGS.ADMIN.albums.columns.now'))
-	// 		localStorage.setItem(
-	// 			'SETTINGS.ADMIN.albums.columns.now',
-	// 			String(SETTINGS.ADMIN.albums.columns.now)
-	// 		);
-	// 	else
-	// 		SETTINGS.ADMIN.albums.columns.now = Number(
-	// 			localStorage.getItem('SETTINGS.ADMIN.albums.columns.now')
-	// 		);
-	// 	// Работаем с количеством колонок фотографий на странице хранилища
-	// 	if (!localStorage.getItem('SETTINGS.ADMIN.albums.columns.now'))
-	// 		localStorage.setItem(
-	// 			'SETTINGS.ADMIN.albums.columns.now',
-	// 			String(SETTINGS.ADMIN.albums.columns.now)
-	// 		);
-	// 	else
-	// 		SETTINGS.ADMIN.albums.step = Number(
-	// 			localStorage.getItem('SETTINGS.ADMIN.albums.columns.now')
-	// 		);
-	// });
 
 	// let isButtonOnTopShow = $state(false);
 	// window.addEventListener('scroll', () => {
