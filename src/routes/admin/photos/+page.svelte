@@ -160,8 +160,10 @@
 	</div>
 
 	{#if SETTINGS.ADMIN.albums.pages < albums.length / SETTINGS.ADMIN.albums.columns.now}
-		<button class="btn text-dark w-100 mt-3" onclick={() => (SETTINGS.ADMIN.albums.pages += 2)}>
-			Загрузить ещё...
-		</button>
+		<div class="d-flex align-items-center justify-content-center mt-6">
+			<button class="btn btn-sm rounded-3" onclick={() => (SETTINGS.ADMIN.albums.pages += 2)}>
+				Загрузить ещё...
+			</button>
+		</div>
 	{/if}
 </MaketAdmin>
