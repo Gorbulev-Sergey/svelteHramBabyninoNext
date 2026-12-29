@@ -27,30 +27,30 @@
 >
 	<div class="flex-grow-1 d-flex justify-content-end align-items-start m-3">
 		<!-- svelte-ignore a11y_consider_explicit_label -->
-		<button class="btn btn-sm btn-dark" onclick={() => onDelete()}>
+		<button class="btn-icon btn-xs rounded-3" onclick={() => onDelete()}>
 			<i class="fa-solid fa-trash fg-danger"></i>
 		</button>
 	</div>
-	<div class="d-flex justify-content-between bg-dark text-light bg-opacity-25 p-3 rounded-bottom">
-		<div class=" flex-grow-1">
+	<div class="d-flex justify-content-between p-3 rounded-bottom-3">
+		<div class="flex-grow-1">
 			<input
-				class="form-control form-control-sm border-0 mb-1 bg-light text-dark bg-opacity-75"
+				class="form-control form-control-sm bg-body bg-opacity-60 rounded-3 border-0 mb-1"
 				placeholder="url"
 				bind:value={photo.url}
 			/>
 			<input
-				class="form-control form-control-sm border-0 bg-light text-dark bg-opacity-75"
+				class="form-control form-control-sm bg-body bg-opacity-60 rounded-3 border-0"
 				placeholder="заголовок"
 				bind:value={photo.title}
 			/>
 		</div>
 		<div class="btn-group ms-3">
 			<!-- svelte-ignore a11y_consider_explicit_label -->
-			<button class="btn btn-sm btn-dark me-1" onclick={() => onUp()}>
+			<button class="btn btn-sm rounded-0 rounded-start-3 me-1" onclick={() => onUp()}>
 				<i class="fa-solid fa-angle-left text-light"></i>
 			</button>
 			<!-- svelte-ignore a11y_consider_explicit_label -->
-			<button class="btn btn-sm btn-dark" onclick={() => onDown()}>
+			<button class="btn btn-sm rounded-0 rounded-end-3" onclick={() => onDown()}>
 				<i class="fa-solid fa-angle-right text-light"></i>
 			</button>
 		</div>

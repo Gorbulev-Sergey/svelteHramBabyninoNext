@@ -30,8 +30,8 @@ export let SETTINGS = $state({
 			}
 		},
 		albums: {
-			columns: { now: 3, max: 6 },
-			step: 6,
+			columns: { now: 4, max: 8 },
+			step: 8,
 			pages: 2,
 			filters: {
 				isNewFirst: true

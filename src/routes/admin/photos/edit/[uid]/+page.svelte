@@ -1,5 +1,4 @@
 <script lang="ts">
-	import PageTitle from '#lib/components/admin/PageTitle.svelte';
 	import Photo from '#lib/components/photos/Photo.svelte';
 	import { goto } from '$app/navigation';
 	import { Photo as _Photo } from '#lib/models/photos/Photo';
@@ -8,11 +7,11 @@
 	import { onValue, push, ref as refDb, update } from 'firebase/database';
 	import { ref, getDownloadURL, listAll, type StorageReference } from 'firebase/storage';
 	import { onMount } from 'svelte';
-	import SubTitle from '#lib/components/admin/SubTitle.svelte';
-	import { SETTINGS } from '#lib/settings/settings.svelte';
 	import Modal from '#lib/components/Modal.svelte';
 	import { page } from '$app/state';
 	import type { IVkAlbum, IVkPhoto } from '../../vk';
+	import MaketAdmin from '#lib/components/Maket/MaketAdmin.svelte';
+	import BreadCrumb from '#lib/components/BreadCrumb.svelte';
 
 	let album = $state(Album());
 	let checkedPhotos: string[] = $state([]);
@@ -63,43 +62,54 @@
 	});
 
 	onMount(async () => {
-		SETTINGS.ADMIN.Header = header;
 		onValue(refDb(db, `/photos/${page.params.uid}`), (s) => {
 			if (s.exists()) {
 				album = s.val();
 			}
 		});
 	});
+	let { data } = $props();
 </script>
 
-{#snippet header()}
-	<PageTitle title="Редактировать фотоальбом">
-		<button class="btn" onclick={() => goto(`/admin/photos`)}>Отмена</button>
-		<button
-			class="btn btn-dark"
-			onclick={async () => {
-				if (!album.cover && album.photos.length > 0) album.cover = album.photos[0].url;
-				update(refDb(db, `/photos/${page.params.uid}`), album);
-				goto('/admin/photos');
-			}}
-		>
-			Сохранить
-		</button>
-	</PageTitle>
-	<SubTitle _class="pe-3">
+<MaketAdmin {data}>
+	{#snippet breadCrumb()}
+		<BreadCrumb
+			routes={[{ title: 'Редактировать фотоальбом', url: '/admin/photos/edit' }]}
+			hasStartArrow={false}
+		/>
+	{/snippet}
+	{#snippet medium()}
+		<div class="d-flex align-items-center justify-content-end">
+			<div class="d-flex align-items-center gap-1"></div>
+			<div class="d-flex align-items-center gap-1">
+				<button class="btn btn-sm rounded-3" onclick={() => goto(`/admin/photos`)}>Отмена</button>
+				<button
+					class="btn btn-sm btn-solid theme-inverse rounded-3"
+					onclick={async () => {
+						if (!album.cover && album.photos.length > 0) album.cover = album.photos[0].url;
+						update(refDb(db, `/photos/${page.params.uid}`), album);
+						goto('/admin/photos');
+					}}
+				>
+					Сохранить
+				</button>
+			</div>
+		</div>
+	{/snippet}
+	{#snippet sub()}
 		<div class="d-flex flex-wrap justify-content-between align-items-center">
-			<div class="nav nav-pills">
+			<div class="nav gap-1">
 				<a
-					class="btn border-0 me-1 active"
-					data-bs-toggle="pill"
+					class="btn border-0 rounded-3 active"
+					data-bs-toggle="tab"
 					href="#cover"
 					onclick={() => (isSecondTabActive = false)}
 				>
 					Обложка
 				</a>
 				<a
-					class="btn border-0"
-					data-bs-toggle="pill"
+					class="btn border-0 rounded-3"
+					data-bs-toggle="tab"
 					href="#content"
 					onclick={() => (isSecondTabActive = true)}
 				>
@@ -108,11 +118,11 @@
 			</div>
 			{#if isSecondTabActive}
 				<div class="d-flex flex-wrap gap-1 mb-3">
-					<button class="btn btn-sm btn-dark me-1" onclick={() => album.photos.push(_Photo())}>
+					<button class="btn btn-sm btn-dark rounded-3" onclick={() => album.photos.push(_Photo())}>
 						<i class="fa-solid fa-plus"></i> 1 фото
 					</button>
 					<button
-						class="btn btn-sm btn-dark me-1"
+						class="btn btn-sm btn-dark rounded-3"
 						onclick={() => {
 							[...new Array(5)].forEach((i) => album.photos.push(_Photo()));
 						}}
@@ -193,61 +203,69 @@
 				</div>
 			{/if}
 		</div>
-	</SubTitle>
-{/snippet}
+	{/snippet}
 
-<div class="rounded-3 p-3 bg-white text-dark">
-	<div class="tab-content">
-		<!-- Вкладка обложка -->
-		<div id="cover" class="tab-pane active show">
-			<div class="row">
-				<div class="col-md-8">
-					<input
-						class="form-control mb-3 bg-light text-dark"
-						placeholder="заголовок"
-						bind:value={album.title}
-					/>
-					<input
-						class="form-control mb-3 bg-light text-dark"
-						placeholder="описание"
-						bind:value={album.description}
-					/>
-					<div class="input-group mb-3">
-						<span class="input-group-text bg-dark text-light">Дата публикации</span>
-						<input type="date" class="form-control bg-light text-dark" bind:value={album.date} />
+	<div class="rounded-3 p-3 bg-white text-dark">
+		<div class="tab-content">
+			<!-- Вкладка обложка -->
+			<div id="cover" class="tab-pane active show">
+				<div class="row g-2">
+					<div class="md:col-8">
+						<div class="d-flex flex-column gap-2">
+							<input
+								class="form-control border-secondary shadow-none rounded-3"
+								placeholder="заголовок"
+								bind:value={album.title}
+							/>
+							<input
+								class="form-control border-secondary shadow-none rounded-3"
+								placeholder="описание"
+								bind:value={album.description}
+							/>
+							<div class="input-group rounded-3 mb-3">
+								<span class="input-group-text border-secondary rounded-start-3">
+									Дата публикации
+								</span>
+								<input
+									type="date"
+									class="form-control border-secondary shadow-none rounded-end-3"
+									bind:value={album.date}
+								/>
+							</div>
+						</div>
 					</div>
-				</div>
-				<div class="col-md-4">
-					<div class="form-group mb-3">
-						<input
-							class="form-control mb-3 bg-light text-dark"
-							placeholder="обложка (url фото)"
-							bind:value={album.cover}
-						/>
-						{#if album.cover}
-							<img class="card-img rounded" src={album.cover} alt="" />
-						{/if}
+					<div class="md:col-4">
+						<div class="d-flex flex-column gap-2">
+							<input
+								class="form-control rounded-3 border-secondary shadow-none"
+								placeholder="обложка (url фото)"
+								bind:value={album.cover}
+							/>
+							{#if album.cover}
+								<img class="card-img rounded-3" src={album.cover} alt="" />
+							{/if}
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-		<!-- Вкладка содержимое -->
-		<div id="content" class="tab-pane">
-			<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2">
-				{#each new Array(album.photos.length) as _, i}
-					<div class="col">
-						<Photo
-							bind:photo={album.photos[i]}
-							onUp={() => album.photos.splice(i - 1, 0, album.photos.splice(i, 1)[0])}
-							onDown={() => album.photos.splice(i + 1, 0, album.photos.splice(i, 1)[0])}
-							onDelete={() => album.photos.splice(i, 1)}
-						/>
-					</div>
-				{/each}
+			<!-- Вкладка содержимое -->
+			<div id="content" class="tab-pane">
+				<div class="row row-cols-1 sm:row-cols-2 md:row-cols-3 lg:row-cols-4 g-2">
+					{#each new Array(album.photos.length) as _, i}
+						<div class="col">
+							<Photo
+								bind:photo={album.photos[i]}
+								onUp={() => album.photos.splice(i - 1, 0, album.photos.splice(i, 1)[0])}
+								onDown={() => album.photos.splice(i + 1, 0, album.photos.splice(i, 1)[0])}
+								onDelete={() => album.photos.splice(i, 1)}
+							/>
+						</div>
+					{/each}
+				</div>
 			</div>
 		</div>
 	</div>
-</div>
+</MaketAdmin>
 
 <!-- Фотографии из хранилища (модальное окно) -->
 <Modal isModalShow={firestore.isModalShow} isFullScreen={true}>
