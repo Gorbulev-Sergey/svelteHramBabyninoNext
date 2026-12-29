@@ -150,7 +150,7 @@
 							</div>
 							<input
 								type="time"
-								class={`form-control border-0 shadow-none rounded-3 ${getInputColors(date)} ${field.time != '00:00' ? 'fw-bold' : 'fg-opacity-20'} my-1 ms-1 px-2`}
+								class={`form-control border-0 shadow-none rounded-3 ${getInputColors(date)} ${field.time != '00:00' ? 'fw-bold' : 'fg-opacity-20'}  my-1 ms-1 px-2`}
 								style="width: 8em;"
 								bind:value={dataMonth[date][j].time}
 								title="Время"
